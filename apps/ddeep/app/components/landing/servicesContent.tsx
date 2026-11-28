@@ -32,52 +32,32 @@ export const serviceCityOverrides: Record<
   "deep-cleaning": {
     manchester: {
       heroSubtitle:
-        "Manchester deep cleaning built for the city's real housing stock — Victorian terraces in Levenshulme and Withington, Northern Quarter mill apartments, Ancoats new-builds and Fallowfield student houses. Fixed price, DBS-checked, based at 48a Gill Street, M9.",
+        "What's Included in a Manchester Deep Clean",
       ctaPrimaryText:
-        "From Ancoats limescale to Northern Quarter builder's dust to Fallowfield student grease — our Manchester deep clean resets the whole property, not just the surfaces you can see.",
+        "Whether you live in a city-centre high-rise, a North Manchester family semi, or a South Manchester Victorian terrace, our local M9-based team covers every room.",
       whyChooseUs: [
-        "Manchester-based team at 48a Gill Street, M9 — not a national call centre",
-        "Hard-water descaling tuned for M-postcode water (Ancoats, New Islington, city centre)",
-        "HEPA extraction for Northern Quarter mill-conversion builder's dust",
-        "Heavy-degreaser treatment for Fallowfield and Withington student kitchens",
-        "Detail work on Victorian sash windows, deep skirting and behind radiators in Levenshulme and Withington terraces",
-        "Fixed price agreed up front — no hourly creep, no surprises",
+        "Local M9-based team — no national-franchise subcontracting",
+        "DBS-checked, fully insured cleaners on every job",
+        "Fixed, upfront prices with no hidden extras",
+        "Eco-friendly products safe for children and pets",
       ],
       featureCards: [
         {
-          title: "Living Areas & Workspaces",
+          title: "Kitchen",
           items: [
-            "Dust and wipe all surfaces in Ancoats new-builds and Northern Quarter mill apartments",
-            "Vacuum carpets and rugs, including stair runners in Levenshulme Victorian terraces",
-            "Mop hard floors — LVT and tile in city-centre flats, original boards in period homes",
-            "Empty bins, replace liners and reset every room before we leave",
+            "Worktops, cupboard fronts, appliance exteriors, sink and taps, hob and extractor, splashbacks, floors",
           ],
         },
         {
-          title: "Kitchen Cleaning",
+          title: "Bathrooms",
           items: [
-            "Degrease worktops, splashbacks and extractor hoods — heavy build-up in Fallowfield student kitchens",
-            "Wipe appliance exteriors and clean inside the microwave and fridge on request",
-            "Descale sinks and taps for M-postcode hard water (Ancoats, New Islington, city centre)",
-            "Disinfect high-touch handles, switches and cupboard fronts",
+            "Tiles and grout, shower screens, bath and basin, toilet, mirrors, extractor vents, floors",
           ],
         },
         {
-          title: "Bathrooms & Toilets",
+          title: "Living areas",
           items: [
-            "Descale showers, glass screens and tiles — Manchester hard water leaves limescale fast",
-            "Clean and disinfect toilets, baths and basins to a hygienic finish",
-            "Polish mirrors and chrome, including Northern Quarter loft en-suites",
-            "Disinfect bathroom floors and grout lines, including behind the toilet",
-          ],
-        },
-        {
-          title: "Professional Standards",
-          items: [
-            "Manchester-based, DBS-checked team — no national-franchise subcontracting",
-            "Fixed price agreed up front — no hourly creep, no surprises",
-            "Fully insured, with HEPA extraction for Northern Quarter mill-conversion dust",
-            "Eco-friendly products available; tailored checklist for every property",
+            "Skirting boards, radiators, light switches, door frames, internal windows, vacuum and mop throughout",
           ],
         },
       ],
