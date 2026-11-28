@@ -34,7 +34,7 @@ export const serviceCityOverrides: Record<
       heroSubtitle:
         "What's Included in a Manchester Deep Clean",
       ctaPrimaryText:
-        "Whether you live in a city-centre high-rise, a North Manchester family semi, or a South Manchester Victorian terrace, our local M9-based team covers every room.",
+        "Whether you live in a city-centre high-rise, a North Manchester family semi in Crumpsall, Blackley or Prestwich near our M9 base, a Victorian terrace in Chorlton or Stretford, or a home out east in East Manchester, our local team covers every room.",
       whyChooseUs: [
         "Local M9-based team — no national-franchise subcontracting",
         "DBS-checked, fully insured cleaners on every job",
@@ -45,13 +45,13 @@ export const serviceCityOverrides: Record<
         {
           title: "Kitchen",
           items: [
-            "Worktops, cupboard fronts, appliance exteriors, sink and taps, hob and extractor, splashbacks, floors",
+            "Worktops, cupboard fronts, appliance exteriors, sink and taps, hob and extractor, splashbacks, floors — cutting through stubborn soot, grease and built-up grime",
           ],
         },
         {
           title: "Bathrooms",
           items: [
-            "Tiles and grout, shower screens, bath and basin, toilet, mirrors, extractor vents, floors",
+            "Tiles and grout, shower screens, bath and basin, toilet, mirrors, extractor vents, floors — plus mineral deposits and soap scum from daily use",
           ],
         },
         {
