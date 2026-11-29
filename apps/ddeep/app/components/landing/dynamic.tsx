@@ -274,6 +274,22 @@ export default function DynamicServicePage({
         <ServiceHero data={data} />
       </StoryCard>
 
+      {/* Manchester-only geography section */}
+      {(data.cityName ?? "").toLowerCase() === "manchester" &&
+        (data as any).geographySection && (
+          <StoryCard className="bg-white">
+            <div className="max-w-4xl mx-auto text-center">
+              <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6">
+                {(data as any).geographySection.heading}
+              </h2>
+              <div className="w-24 h-1.5 bg-green-500 mx-auto rounded mb-8" />
+              <p className="text-slate-600 text-lg md:text-xl leading-relaxed">
+                {(data as any).geographySection.body}
+              </p>
+            </div>
+          </StoryCard>
+        )}
+
       {/* Unique per-city body copy — only rendered when cityContent exists. */}
       {data.pageContent && <CityContentSection content={data.pageContent} />}
 
