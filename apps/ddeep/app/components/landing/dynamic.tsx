@@ -51,6 +51,7 @@ function StoryCard({ children, bgImage, className = "", isAboveFold = false }: S
 /* ================= HERO SECTION ================= */
 function ServiceHero({ data }: { data: ServiceData & { cityName?: string; pageContent?: CityContent | null } }) {
   const { openModal } = useContactModal();
+  const isManchester = (data.cityName ?? "").toLowerCase() === "manchester";
   const badges = [
     { icon: <FaShieldAlt />, text: "Fully Insured" },
     { icon: <FaLeaf />, text: "Eco-Friendly" },
@@ -104,23 +105,33 @@ function ServiceHero({ data }: { data: ServiceData & { cityName?: string; pageCo
       )}
 
       <div className="flex flex-col sm:flex-row gap-4">
-        {data.heroButtons.map((btn, i) =>
-          btn.primary ? (
-            <button
-              key={i}
-              onClick={openModal}
-              className="bg-green-600 hover:bg-green-500 text-white px-10 py-4 rounded-full font-bold text-lg shadow-2xl transition-all hover:-translate-y-1 active:scale-95"
-            >
-              {btn.text}
-            </button>
-          ) : (
-            <button
-              key={i}
-              onClick={openModal}
-              className="bg-white/10 backdrop-blur-md border border-white/30 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all"
-            >
-              {btn.text}
-            </button>
+        {isManchester ? (
+          <button
+            onClick={openModal}
+            className="group relative inline-flex items-center justify-center gap-3 bg-gradient-to-r from-green-500 via-emerald-500 to-teal-500 text-white px-12 py-5 rounded-full font-black text-lg md:text-xl shadow-[0_10px_40px_-10px_rgba(16,185,129,0.8)] transition-all hover:-translate-y-1 hover:shadow-[0_15px_50px_-10px_rgba(16,185,129,1)] active:scale-95 ring-2 ring-white/20"
+          >
+            <span>{data.heroButtons.find((b) => b.primary)?.text ?? data.heroButtons[0]?.text ?? "Get a Free Quote"}</span>
+            <span className="text-2xl transition-transform group-hover:translate-x-1">→</span>
+          </button>
+        ) : (
+          data.heroButtons.map((btn, i) =>
+            btn.primary ? (
+              <button
+                key={i}
+                onClick={openModal}
+                className="bg-green-600 hover:bg-green-500 text-white px-10 py-4 rounded-full font-bold text-lg shadow-2xl transition-all hover:-translate-y-1 active:scale-95"
+              >
+                {btn.text}
+              </button>
+            ) : (
+              <button
+                key={i}
+                onClick={openModal}
+                className="bg-white/10 backdrop-blur-md border border-white/30 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all"
+              >
+                {btn.text}
+              </button>
+            )
           )
         )}
       </div>
