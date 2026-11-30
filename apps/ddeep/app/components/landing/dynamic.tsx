@@ -192,19 +192,8 @@ function ServiceFeatures({ data }: { data: ServiceData }) {
 
 /* ================= UNIQUE PER-CITY CONTENT SECTION ================= */
 function CityContentSection({ content }: { content: CityContent }) {
-  // Some CityContent entries (e.g. manchester) do not define primaryKeyword /
-  // serviceDetail / localProof. Guard against undefined so the service-in-city
-  // prerender does not crash. Fall back to city name for the heading.
-  const keyword = content.primaryKeyword ?? content.name ?? "";
-  const heading = keyword ? keyword.replace(/\b\w/g, (c) => c.toUpperCase()) : "";
-
   return (
     <section className="w-full max-w-4xl mx-auto px-6 lg:px-8 py-16 text-left">
-      {heading && (
-        <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-4">
-          {heading}
-        </h2>
-      )}
       {content.serviceDetail && (
         <p className="text-slate-700 leading-relaxed mb-6">{content.serviceDetail}</p>
       )}
