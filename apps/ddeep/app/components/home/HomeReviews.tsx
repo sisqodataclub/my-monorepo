@@ -23,57 +23,31 @@ const platformStats = [
   }
 ];
 
-// 2. REAL REVIEWS DATA (Imported from your verified profile)
-const reviews = [
-  { 
-    name: "Side Eye", 
-    role: "Verified Customer", 
-    text: "Their enquiries response was swift and right on time on the day of my booking! The gentleman that came to clean my bathroom did an amazing job! I will use them again and again. Don’t hesitate to call them!", 
-    rating: 5 
-  },
-  { 
-    name: "Barbara Walker", 
-    role: "Verified Customer", 
-    text: "Great price and outstanding quality. Exceptional cleaning service from start to finish!", 
-    rating: 5 
-  },
-  { 
-    name: "Silvana Pedro", 
-    role: "Homeowner", 
-    text: "Excellent service! The team was highly professional, careful and polite throughout. I was absolutely delighted with the service and very pleased with the final result. I would highly recommend them without hesitation!", 
-    rating: 5 
-  },
-  { 
-    name: "Cherry Blossom", 
-    role: "Landlord", 
-    text: "Absolutely brilliant service. After my tenants moved out, my three-floor house was in a terrible state. The team arrived and transformed the property completely.", 
-    rating: 5 
-  },
-  { 
-    name: "Smith", 
-    role: "Local Guide", 
-    text: "I recently hired D Deep Cleaning Services Ltd for a full deep clean and I couldn't be happier with the results. The team was thorough, efficient, and professional.", 
-    rating: 5 
-  },
-  { 
-    name: "Zak Headworth-Singh", 
-    role: "Homeowner", 
-    text: "Great and friendly service. Full deep steam clean - all grub and dirt gone!", 
-    rating: 5 
-  },
-  { 
-    name: "Haitham Mahdi", 
-    role: "Local Guide", 
-    text: "Thanks for your amazing deep cleaning. The price was so fair and the results exceeded expectations!", 
-    rating: 5 
-  },
+export interface HomeReview {
+  name: string;
+  role: string;
+  text: string;
+  rating: number;
+}
+
+// 2. REAL REVIEWS DATA (default fallback — used on the homepage and on
+// pages that do not supply a service-specific review set).
+const defaultReviews: HomeReview[] = [
+  { name: "Side Eye", role: "Verified Customer", text: "Their enquiries response was swift and right on time on the day of my booking! The gentleman that came to clean my bathroom did an amazing job! I will use them again and again. Don\u2019t hesitate to call them!", rating: 5 },
+  { name: "Barbara Walker", role: "Verified Customer", text: "Great price and outstanding quality. Exceptional cleaning service from start to finish!", rating: 5 },
+  { name: "Silvana Pedro", role: "Homeowner", text: "Excellent service! The team was highly professional, careful and polite throughout. I was absolutely delighted with the service and very pleased with the final result. I would highly recommend them without hesitation!", rating: 5 },
+  { name: "Cherry Blossom", role: "Landlord", text: "Absolutely brilliant service. After my tenants moved out, my three-floor house was in a terrible state. The team arrived and transformed the property completely.", rating: 5 },
+  { name: "Smith", role: "Local Guide", text: "I recently hired D Deep Cleaning Services Ltd for a full deep clean and I couldn't be happier with the results. The team was thorough, efficient, and professional.", rating: 5 },
+  { name: "Zak Headworth-Singh", role: "Homeowner", text: "Great and friendly service. Full deep steam clean - all grub and dirt gone!", rating: 5 },
+  { name: "Haitham Mahdi", role: "Local Guide", text: "Thanks for your amazing deep cleaning. The price was so fair and the results exceeded expectations!", rating: 5 },
 ];
 
-const marqueeReviews = [...reviews, ...reviews, ...reviews];
-
-export default function HomeReviewsCarousel() {
+export default function HomeReviewsCarousel({ reviews }: { reviews?: HomeReview[] } = {}) {
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => setIsMounted(true), []);
+
+  const activeReviews = reviews && reviews.length > 0 ? reviews : defaultReviews;
+  const marqueeReviews = [...activeReviews, ...activeReviews, ...activeReviews];
 
   return (
     <section id="reviews" className="relative w-full min-h-screen flex flex-col justify-center overflow-hidden bg-white snap-start pt-24 pb-20 lg:py-0">
@@ -139,10 +113,10 @@ export default function HomeReviewsCarousel() {
         {/* RIGHT SIDE: REVIEWS */}
         <div className="relative w-full lg:w-7/12 flex-grow lg:flex-grow-0 flex flex-col justify-center overflow-hidden">
 
-          {/* 📱 MOBILE: Swipeable Horizontal Snap Carousel */}
+          {/* MOBILE: Swipeable Horizontal Snap Carousel */}
           <div className="lg:hidden w-full">
             <div className="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-4 px-2 py-2 -mx-4 sm:mx-0">
-              {reviews.map((review, i) => (
+              {activeReviews.map((review, i) => (
                 <div key={`mobile-${i}`} className="snap-center shrink-0 w-[85%] max-w-[300px]">
                   <ReviewCard review={review} />
                 </div>
@@ -150,18 +124,17 @@ export default function HomeReviewsCarousel() {
             </div>
             <div className="flex justify-center items-center gap-1 mt-3 text-xs text-slate-400 font-medium">
               <span>Swipe for more reviews</span>
-              <span className="animate-pulse">→</span>
+              <span className="animate-pulse">\u2192</span>
             </div>
           </div>
 
-          {/* 💻 DESKTOP: Animated Marquee */}
+          {/* DESKTOP: Animated Marquee */}
           <div className="hidden lg:block relative">
             <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-white to-transparent z-20 pointer-events-none" aria-hidden="true" />
             <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-white to-transparent z-20 pointer-events-none" aria-hidden="true" />
 
             {isMounted ? (
               <>
-                {/* Row 1 */}
                 <div className="flex mb-4">
                   <motion.div
                     className="flex gap-4 px-4"
@@ -174,7 +147,6 @@ export default function HomeReviewsCarousel() {
                   </motion.div>
                 </div>
 
-                {/* Row 2 */}
                 <div className="hidden md:flex">
                   <motion.div
                     className="flex gap-4 px-4"
@@ -189,7 +161,7 @@ export default function HomeReviewsCarousel() {
               </>
             ) : (
               <div className="flex gap-4 px-4 overflow-hidden">
-                {reviews.map((review, i) => (
+                {activeReviews.map((review, i) => (
                   <ReviewCard key={`static-${i}`} review={review} />
                 ))}
               </div>
@@ -203,35 +175,25 @@ export default function HomeReviewsCarousel() {
 }
 
 // ReviewCard component
-function ReviewCard({ review }: { review: any }) {
+function ReviewCard({ review }: { review: HomeReview }) {
   return (
     <div className="w-full lg:w-[360px] shrink-0 p-5 md:p-6 rounded-2xl md:rounded-[2rem] bg-white border border-green-100/80 shadow-md shadow-green-950/[0.03] transition-all cursor-default flex flex-col h-full justify-between">
       <div className="flex justify-between items-start mb-3 md:mb-4">
         <div className="flex items-center gap-0.5 md:gap-1">
           {[...Array(5)].map((_, i) => (
-            <div key={i}>
-              {i < Math.floor(review.rating) ? <FaStar className="text-yellow-400 text-xs md:text-sm" /> : <FaStarHalfAlt className="text-yellow-400 text-xs md:text-sm" />}
-            </div>
+            <FaStar key={i} className={i < Math.floor(review.rating) ? "text-yellow-400" : "text-slate-200"} size={12} />
           ))}
         </div>
-        <div className="w-8 h-8 rounded-full bg-green-50 flex items-center justify-center">
-          <FaQuoteLeft className="text-green-600/70 text-xs md:text-sm" aria-hidden="true" />
-        </div>
+        <FaQuoteLeft className="text-green-100" size={20} />
       </div>
-
-      <blockquote className="text-slate-700 text-sm md:text-base leading-relaxed italic mb-4 md:mb-6">
-        "{review.text}"
-      </blockquote>
-
-      <div className="flex items-center gap-3 mt-auto pt-3 border-t border-slate-100">
-        <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold text-xs md:text-sm shrink-0" aria-hidden="true">
+      <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-4 md:mb-6 flex-grow">{review.text}</p>
+      <div className="flex items-center gap-3 pt-3 md:pt-4 border-t border-slate-100">
+        <div className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center text-white font-bold text-sm">
           {review.name.charAt(0)}
         </div>
         <div>
-          <cite className="not-italic text-green-950 font-bold text-xs md:text-sm flex items-center gap-1">
-            {review.name} <FaCheckCircle className="text-blue-500 text-[11px]" aria-label="Verified Customer" />
-          </cite>
-          <p className="text-slate-400 text-[11px] md:text-xs">{review.role}</p>
+          <p className="text-green-950 font-bold text-xs md:text-sm leading-tight">{review.name}</p>
+          <p className="text-slate-400 text-[10px] md:text-xs">{review.role}</p>
         </div>
       </div>
     </div>

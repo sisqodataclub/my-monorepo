@@ -198,7 +198,7 @@ export default function CityServiceRoute() {
         />
       )}
 
-      <DynamicServicePage key={cityName} data={{ ...localizedData, cityName, pageContent }} />
+      <DynamicServicePage key={cityName} data={{ ...localizedData, cityName, pageContent }} serviceSlug={slug} />
       <InternalLinks serviceSlug={slug} citySlug={citySlug} cityName={cityName} />
     </>
   );
