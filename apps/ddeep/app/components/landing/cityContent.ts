@@ -32,10 +32,6 @@ export interface CityContent {
   serviceBlurbs: Record<string, string>;
   /** City-specific FAQs (distinct from the shared service FAQs). */
   faqs: CityFAQ[];
-  /** Optional per-city H1 override (used on the city+service page). */
-  h1?: string;
-  /** Optional per-service SEO overrides keyed by service slug. */
-  serviceSeo?: Record<string, { title?: string; description?: string; keywords?: string; h1?: string }>;
   /** Optional long-form dynamic sections rendered on the city page when present. */
   dynamicSections?: { story?: string; process?: string; areas?: string; reviews?: string };
 }
@@ -44,29 +40,21 @@ export const cityContent: Record<string, CityContent> = {
   manchester: {
     name: "Manchester",
     intro:
-      "Local M9 base. 30-minute reach across M postcodes. Fixed, upfront pricing.",
+      "Manchester is where D DEEP is based, and the city's housing stock shapes how we clean. A Victorian terrace off Levenshulme's Stockport Road has original sash windows, hard-water limescale on every tap and a back yard that tracks grit in from the alley — a very different job from a glass-fronted Ancoats apartment with sealed-unit glazing and a concierge desk. We work the Northern Quarter's converted mills and mezzanine lofts, the student terraces around Fallowfield and Withington where summer changeover means a full deposit-standard clean, and the busy family homes of Didsbury and Chorlton where the priority is a reliable weekly slot rather than a one-off. Matchday weekends around the Etihad and Old Trafford, and the Oxford Road student corridor, both change when we can get to a property — so we plan around them.",
     areas: [
-      "City Centre",
-      "Northern Quarter",
       "Ancoats",
-      "New Islington",
+      "Northern Quarter",
+      "Didsbury",
+      "Chorlton",
+      "Fallowfield",
+      "Levenshulme",
+      "Withington",
+      "City Centre",
       "Hulme",
       "Moss Side",
-      "Fallowfield",
-      "Withington",
-      "Levenshulme",
-      "Chorlton",
-      "Didsbury",
-      "Openshaw",
-      "Gorton",
-      "Moston",
-      "Harpurhey",
-      "Cheetham Hill",
-      "Middleton",
-      "Oldham",
     ],
     landmarks: [
-      "Piccadilly and Victoria stations",
+      "Manchester Piccadilly and Victoria stations",
       "the Northern Quarter's converted mills and loft apartments",
       "the Etihad and Old Trafford matchday footfall",
       "the Oxford Road student corridor",
@@ -76,126 +64,239 @@ export const cityContent: Record<string, CityContent> = {
       "Same-week slots across M1-M21, with city-centre parking and concierge access already worked out for M1-M4 apartment blocks.",
     serviceBlurbs: {
       "regular-cleaning":
-        "Weekly and fortnightly cleans for local homes — from Northern Quarter apartments with hard-to-reach mezzanine floors to family houses in Chorlton, Didsbury and Sale, with flexible M-postcode scheduling.",
+        "Weekly and fortnightly cleans for Manchester homes — from Northern Quarter apartments with hard-to-reach mezzanine floors to family houses in Chorlton and Didsbury.",
       "deep-cleaning":
-        "Deep cleaning in Manchester means four different jobs depending on the postcode. In Ancoats and New Islington new-builds it is hard-water descaling — M4 water leaves visible scale on shower screens, kettles and tap bases within months. In Northern Quarter mill conversions it is fine builder's dust that has settled into exposed brickwork, steel beams and window reveals since handover. In Fallowfield and Withington student terraces it is the end-of-year grease film on kitchen units, hobs and extractor hoods that a standard clean will not shift. In Levenshulme and Withington Victorian terraces it is original sash windows, deep skirting and the grime that collects behind radiators nobody has moved in a decade. Our team is based at 48a Gill Street, M9, so we know which of those jobs we are walking into before we knock.",
+        "Deep cleans built for Manchester's mix of period terraces and new-build apartments: limescale on hard water in older Ancoats stock, and builder's dust in recent Northern Quarter conversions.",
       "end-of-tenancy-cleaning":
-        "End-of-tenancy cleans timed around the student contract changeover in Fallowfield, Withington, Hulme and Rusholme, with landlord-ready checklists accepted by letting agents across the region.",
+        "End-of-tenancy cleans timed around Manchester's student contract changeover in Fallowfield, Withington and Hulme, with landlord-ready checklists.",
       "office-cleaning":
-        "Contract office cleaning for city-centre offices and Spinningfields workspaces, scheduled around your core hours.",
+        "Contract office cleaning for Manchester city-centre offices and Spinningfields workspaces, scheduled around your core hours.",
       "student-accommodation":
         "Student house and halls cleaning across the Oxford Road corridor — Fallowfield, Withington and Rusholme — with summer turnaround slots.",
       "appliances-cleaning":
-        "Oven, hob and extractor cleaning for local kitchens, including the heavy grease left in busy shared student houses.",
+        "Oven, hob and extractor cleaning for Manchester kitchens, including the heavy grease left in busy shared student houses.",
       "carpet-cleaning":
-        "Carpet and upholstery cleaning for local homes, from Victorian floorboards-and-rugs terraces to modern apartment carpet tiles.",
+        "Carpet and upholstery cleaning for Manchester homes, from Victorian floorboards-and-rugs terraces to modern apartment carpet tiles.",
       "bars-restaurants":
-        "Deep cleans for Northern Quarter bars and Deansgate restaurants, done out of hours so you never lose a service.",
+        "Deep cleans for Manchester's Northern Quarter bars and Deansgate restaurants, done out of hours so you never lose a service.",
       "post-construction":
-        "After-builders cleans for the constant stream of mill conversions and new-build apartments, removing plaster dust and paint splatter.",
-    },
-    serviceSeo: {
-      "deep-cleaning": {
-        title: "Deep Cleaning Manchester | Fixed-Price Deep Cleans | D DEEP",
-        description:
-          "Deep cleaning in Manchester from a Manchester-based team at 48a Gill Street, M9. Fixed prices, DBS-checked cleaners, same-week slots across M1-M21. Free quote in minutes.",
-        keywords:
-          "deep cleaning Manchester, deep clean Manchester, professional deep cleaning Manchester, deep cleaning services Manchester, same day deep cleaning Manchester, end of tenancy deep clean Manchester, commercial deep cleaning Manchester, deep cleaning Ancoats, deep cleaning Northern Quarter, deep cleaning Levenshulme, deep cleaning Withington",
-        h1: "Deep Cleaning Manchester"
-      },
-    },
-    dynamicSections: {
-      story:
-        "Manchester terraces are not like anywhere else in the UK. The Levenshulme and Withington stock is mostly 1890s-1910s red-brick with original sash windows, high ceilings and cast-iron fireplaces — beautiful, but every one of those windows has 100+ years of coal-smoke and road grime baked into the frame, and the skirting is deep enough that a normal mop never touches it. Northern Quarter mill apartments are the opposite problem: converted in the last 20 years, but with exposed brick, steel columns and original timber floors that trap fine builder's dust for years after handover. Ancoats and New Islington new-builds look pristine until you notice the M4 hard water has already started clouding the shower glass. We clean all three properly because we live here.",
-      process:
-        "Every Manchester deep clean is a fixed-price, two-person job with a written checklist agreed before we start. We arrive with the kit for the specific job — descaler for M-postcode hard water, HEPA extraction for mill-conversion dust, heavy-degreaser for Fallowfield and Withington student kitchens, and detail brushes for Victorian sash windows and deep skirting. Typical Manchester properties take 4-7 hours for a full deep clean; a one-bed Ancoats apartment is usually 3-4 hours, a four-bed Withington terrace is 6-8. No hourly surprises.",
-      areas:
-        "We work the full local spread: the city centre and Northern Quarter (M1-M4), Ancoats and New Islington (M4), Hulme and Moss Side (M15/M14), Fallowfield and Withington (M14/M20), Levenshulme (M19), Chorlton (M21), Didsbury (M20), and the M11-M13 corridor out through Openshaw and Gorton — plus Moston (M40), Harpurhey (M9), Cheetham Hill (M8), Middleton (M24) and out to Oldham. City-centre and Northern Quarter jobs are usually weekday-daytime for offices and early-evening for apartments; family homes in Chorlton and Didsbury tend to book weekday mornings; student lets around Fallowfield and Withington cluster around term start, end of tenancy and the summer changeover window.",
-      reviews:
-        "Manchester customers book us because we turn up when we say we will, quote a fixed price up front, and know the difference between an Ancoats new-build and a Levenshulme terrace without being told. DBS-checked, fully insured, and based at 48a Gill Street, M9 — not a call centre in another city.",
+        "After-builders cleans for Manchester's constant stream of mill conversions and new-build apartments, removing plaster dust and paint splatter.",
     },
     faqs: [
       {
-        question: "How much does deep cleaning in Manchester cost?",
+        question: "Do you clean apartments in Manchester city centre with concierge access?",
         answer:
-          "Deep cleaning in Manchester is priced per job, not per hour. A one-bed Ancoats or Northern Quarter apartment is typically £180-£260; a two-bed Withington or Levenshulme terrace is £260-£360; a four-bed Fallowfield student house is £380-£520. You get a fixed written quote before we start — the price does not move if the job takes longer than expected.",
-      },
-      {
-        question: "Can you do same day deep cleaning in Manchester?",
-        answer:
-          "Often yes, subject to slots. Because our team is based at 48a Gill Street, M9, we can usually reach any M-postcode within 30 minutes. Call before 10am and we can frequently fit a same-day deep clean in the city centre, Ancoats, Northern Quarter, Hulme or Fallowfield.",
-      },
-      {
-        question: "Do you offer end of tenancy deep cleans in Manchester?",
-        answer:
-          "Yes — end of tenancy deep cleans are one of our most-booked Manchester jobs. We follow a landlord and letting-agent checklist that covers oven interior, extractor, inside cupboards, limescale descaling, skirting, internal windows and grout. Accepted by agents across Fallowfield, Withington, Hulme, Rusholme, Levenshulme and the city centre.",
-      },
-      {
-        question: "Do you provide commercial deep cleaning in Manchester?",
-        answer:
-          "Yes. We deep clean Northern Quarter bars, Deansgate restaurants, Spinningfields offices, Ancoats co-working spaces and retail units, usually out of hours so you do not lose a service day. Commercial deep cleans are quoted per site after a short walkthrough.",
-      },
-      {
-        question: "Do you clean apartments in the city centre with concierge access?",
-        answer:
-          "Yes. We are used to M1-M4 concierge buildings — we coordinate access in advance, carry the right insurance paperwork for building management, and can work around lift-booking restrictions. Northern Quarter mill apartments with mezzanine floors and exposed brick are a standard job for us.",
+          "Yes. We regularly clean in M1-M4 apartment blocks and are used to booking in with concierge, collecting keys, and working around building access rules in the Northern Quarter and Ancoats.",
       },
       {
         question: "Can you clean student houses in Fallowfield and Withington?",
         answer:
-          "Yes — Fallowfield and Withington student terraces are a big part of what we do. We handle the end-of-year grease film on kitchen units and hobs, the mould that builds up in shared bathrooms over winter, and the summer changeover clean before the next intake. Book early for the June-September window.",
+          "Yes — the Oxford Road student corridor is one of our busiest areas. We handle end-of-term and summer turnaround cleans for shared student houses in Fallowfield, Withington and Rusholme.",
       },
       {
-        question: "How quickly can you get to a local postcode?",
+        question: "How quickly can you get to a Manchester postcode?",
         answer:
-          "We are based at 48a Gill Street, M9, so most M-postcodes are within 30 minutes. M1-M4 city centre and Ancoats, M14/M20 Fallowfield and Withington, M19 Levenshulme, M21 Chorlton and M9/M8/M40 north Manchester are all routine same-week or same-day jobs.",
-      },
-      {
-        question: "Do you offer end-of-tenancy cleaning here, and will it pass a landlord inspection?",
-        answer:
-          "Yes. Our end-of-tenancy clean follows the checklist most Manchester letting agents and landlords use, and we will re-attend free within 72 hours if an agent flags anything we missed on the agreed list. We have done this for hundreds of Fallowfield, Withington and city-centre tenancies.",
-      },
-      {
-        question: "What is included in a deep clean, and how is it different from a regular clean?",
-        answer:
-          "A Manchester deep clean includes everything a regular clean does plus the jobs a regular clean skips: oven interior, extractor hood and filter, inside cupboards and wardrobes, limescale descaling of shower glass, taps and kettles, grout scrubbing, skirting boards, internal windows, door frames, behind radiators and furniture, and the tops of high cupboards. In a Levenshulme or Withington Victorian terrace that also means the original sash window frames and deep skirting; in an Ancoats new-build it means full hard-water descaling.",
-      },
-      {
-        question: "Do you clean offices and commercial spaces in Manchester city centre?",
-        answer:
-          "Yes — Spinningfields offices, Northern Quarter studios, Ancoats co-working spaces and Deansgate retail. We work evenings and weekends so your team is not disrupted, and we can set up a recurring commercial deep-clean schedule.",
-      },
-      {
-        question: "Are your cleaners DBS-checked and insured?",
-        answer:
-          "Every D DEEP cleaner is DBS-checked, fully insured and directly employed — not subcontracted. We can provide DBS certificates and insurance documents on request, which most Manchester concierge buildings and letting agents ask for.",
-      },
-      {
-        question: "Can you do same-day or emergency cleans locally?",
-        answer:
-          "Often yes. Emergency deep cleans — sudden move-out, pre-inspection, post-party, flood or spill — are usually possible same-day across the city centre, Ancoats, Northern Quarter, Hulme, Fallowfield and Withington. Call us and we will tell you honestly what is available.",
-      },
-      {
-        question: "How much does cleaning cost here, and do you charge by the hour or by the job?",
-        answer:
-          "We quote by the job, not by the hour. That means the price you are given is the price you pay, even if the property is dirtier than expected. Hourly cleaning is available for regular domestic cleans, but deep cleans and end-of-tenancy cleans are always fixed-price.",
-      },
-      {
-        question: "Which local areas do you cover?",
-        answer:
-          "We cover the whole of Greater Manchester: city centre and Northern Quarter (M1-M4), Ancoats and New Islington (M4), Hulme and Moss Side (M15/M14), Fallowfield and Withington (M14/M20), Levenshulme (M19), Chorlton (M21), Didsbury (M20), Openshaw and Gorton (M11-M13), Moston (M40), Harpurhey (M9), Cheetham Hill (M8), Middleton (M24) and out to Oldham.",
-      },
-      {
-        question: "What happens if I am not happy with the clean?",
-        answer:
-          "Tell us within 72 hours and we will come back and re-clean the affected areas at no cost. We are Manchester-based, so a re-visit is a short drive, not a complaint ticket. Our reputation in the city depends on getting it right.",
+          "Because Manchester is our base, we can usually offer same-week slots across M1-M21 and often same-day for urgent end-of-tenancy cleans in the city centre.",
       },
     ],
   },
+
+  liverpool: {
+    name: "Liverpool",
+    intro:
+      "From the waterfront apartments around the Albert Dock to family homes in Aigburth and Sefton Park, we clean across Liverpool with the same vetted, insured team. We know the city's mix of Georgian townhouses, converted warehouses in the Baltic Triangle, and modern student blocks around the universities.",
+    areas: [
+      "Baltic Triangle",
+      "Sefton Park",
+      "Aigburth",
+      "Toxteth",
+      "Anfield",
+      "Everton",
+      "Wavertree",
+      "Kensington",
+      "Waterfront / Albert Dock",
+      "Smithdown",
+    ],
+    landmarks: [
+      "the Albert Dock and Liverpool waterfront apartments",
+      "the Baltic Triangle's converted warehouses and creative studios",
+      "Anfield and Goodison Park matchday traffic",
+      "the two Liverpool universities and their student quarter",
+      "Sefton Park and Princes Park Georgian terraces",
+    ],
+    coverageNote:
+      "Covering L1-L25, including waterfront apartment blocks and the student quarter around Smithdown Road and Wavertree.",
+    serviceBlurbs: {
+      "regular-cleaning":
+        "Regular cleaning for Liverpool homes, from Baltic Triangle warehouse apartments to family houses around Sefton Park and Aigburth.",
+      "deep-cleaning":
+        "Deep cleans for Liverpool's older housing stock — Georgian terraces near Princes Park and dockland conversions where dust and limescale build up.",
+      "end-of-tenancy-cleaning":
+        "End-of-tenancy cleans for Liverpool's large student and rental market around Smithdown, Wavertree and Kensington, with deposit-friendly checklists.",
+      "office-cleaning":
+        "Office cleaning for Liverpool city-centre businesses and Baltic Triangle studios, scheduled around your working day.",
+      "student-accommodation":
+        "Student accommodation cleaning across the Liverpool university quarter — Smithdown Road, Wavertree and Kensington — including summer turnarounds.",
+      "appliances-cleaning":
+        "Oven and appliance cleaning for Liverpool kitchens, including the shared kitchens common in the city's student houses.",
+      "carpet-cleaning":
+        "Carpet and upholstery cleaning for Liverpool homes, from Aigburth family houses to waterfront apartment carpets.",
+      "bars-restaurants":
+        "Out-of-hours deep cleans for Liverpool's Baltic Triangle bars and waterfront restaurants, so service is never interrupted.",
+      "post-construction":
+        "After-builders cleans for Liverpool's dockland and Baltic Triangle conversions, clearing plaster dust and paint from new interiors.",
+    },
+    faqs: [
+      {
+        question: "Do you clean apartments around the Albert Dock and Liverpool waterfront?",
+        answer:
+          "Yes. We clean waterfront apartments in the L1-L3 area and are used to working with building management and access arrangements around the Albert Dock.",
+      },
+      {
+        question: "Can you handle end-of-tenancy cleans in the Liverpool student area?",
+        answer:
+          "Yes — Smithdown Road, Wavertree and Kensington are regular areas for us. We work to a deposit-friendly checklist so student tenants get the best chance of a full deposit return.",
+      },
+      {
+        question: "Do you cover the wider Liverpool postcodes like Aigburth and Anfield?",
+        answer:
+          "We cover L1-L25, including Aigburth, Sefton Park, Anfield and Everton, so most of Liverpool is within our normal service area.",
+      },
+    ],
+  },
+
+  didsbury: {
+    name: "Didsbury",
+    intro:
+      "Didsbury is one of Manchester's most sought-after suburbs, and its Victorian villas, converted flats and family homes need a cleaner who treats them properly. We work across East and West Didsbury, from the busy Burton Road strip to the quieter streets around Didsbury Park.",
+    areas: [
+      "East Didsbury",
+      "West Didsbury",
+      "Didsbury Village",
+      "Burton Road",
+      "Withington",
+      "Fallowfield",
+      "Burnage",
+      "Chorlton",
+      "Northenden",
+      "Didsbury Park",
+    ],
+    landmarks: [
+      "Didsbury Village and its independent shops and cafes",
+      "the Burton Road bar and restaurant strip in West Didsbury",
+      "Didsbury Park and Fletcher Moss Gardens",
+      "the Victorian villas around Wilmslow Road",
+      "the M20 and M19 commuter corridors into the city",
+    ],
+    coverageNote:
+      "Covering M20, M19 and M21, including East and West Didsbury, Didsbury Village, Burnage and Northenden.",
+    serviceBlurbs: {
+      "regular-cleaning":
+        "Regular cleaning for Didsbury homes, from Victorian villas around the village to flats on the Burton Road strip.",
+      "deep-cleaning":
+        "Deep cleans for Didsbury's period housing stock — original sash windows, high ceilings and older kitchens that need a proper top-to-bottom reset.",
+      "end-of-tenancy-cleaning":
+        "End-of-tenancy cleans for Didsbury's rental flats and houses, with a deposit-friendly checklist for landlords and tenants.",
+      "office-cleaning":
+        "Office cleaning for Didsbury's independent businesses and professional practices, scheduled around your opening hours.",
+      "student-accommodation":
+        "Student accommodation cleaning for the shared houses around Didsbury and Withington used by Manchester's student population.",
+      "appliances-cleaning":
+        "Oven and appliance cleaning for Didsbury kitchens, from period ranges to modern integrated ovens.",
+      "carpet-cleaning":
+        "Carpet and upholstery cleaning for Didsbury homes, including the original floorboards-and-rugs look common in Victorian villas.",
+      "bars-restaurants":
+        "Out-of-hours deep cleans for Burton Road and Didsbury Village bars and restaurants, so service is never interrupted.",
+      "post-construction":
+        "After-builders cleans for Didsbury's loft conversions, extensions and refurbished period homes.",
+    },
+    faqs: [
+      {
+        question: "Do you clean the Victorian villas and period homes in Didsbury?",
+        answer:
+          "Yes — period homes are a large part of our Didsbury work. We're used to sash windows, original floorboards, high ceilings and older kitchens that need careful handling.",
+      },
+      {
+        question: "Do you cover both East and West Didsbury?",
+        answer:
+          "We cover the whole of Didsbury, including East Didsbury, West Didsbury, the village and the surrounding M20 and M19 postcodes.",
+      },
+      {
+        question: "Can you clean flats above the Burton Road shops?",
+        answer:
+          "Yes. We regularly clean flats and apartments along Burton Road and Didsbury Village, including those with restricted parking or shared entrances.",
+      },
+    ],
+  },
+
+  altrincham: {
+    name: "Altrincham",
+    intro:
+      "Altrincham's market town centre, its leafy residential streets and the fast tram link into Manchester make it a busy commuter town — and a place where homes need looking after properly. We clean across Altrincham, Hale, Timperley and Bowdon, from modern apartments to large detached family homes.",
+    areas: [
+      "Altrincham Town Centre",
+      "Hale",
+      "Hale Barns",
+      "Timperley",
+      "Bowdon",
+      "Broadheath",
+      "Navigation Road",
+      "Dunham Massey",
+      "Ashton upon Mersey",
+      "Sale",
+    ],
+    landmarks: [
+      "Altrincham Market and its food hall",
+      "the Metrolink tram line into Manchester",
+      "Dunham Massey and its deer park",
+      "the Bridgewater Canal through Broadheath",
+      "Hale and Bowdon's large detached homes",
+    ],
+    coverageNote:
+      "Covering WA14 and WA15, including Altrincham, Hale, Hale Barns, Timperley, Bowdon and Broadheath.",
+    serviceBlurbs: {
+      "regular-cleaning":
+        "Regular cleaning for Altrincham homes, from town-centre apartments to large family houses in Hale and Bowdon.",
+      "deep-cleaning":
+        "Deep cleans for Altrincham's larger homes — big kitchens, multiple bathrooms and the hard-water limescale that builds up across WA14 and WA15.",
+      "end-of-tenancy-cleaning":
+        "End-of-tenancy cleans for Altrincham's rental market around the town centre and Timperley, with landlord-ready checklists.",
+      "office-cleaning":
+        "Office cleaning for Altrincham town-centre firms and Broadheath business units, scheduled around your working day.",
+      "student-accommodation":
+        "Student accommodation cleaning for the shared houses used by students commuting to Manchester from the Altrincham area.",
+      "appliances-cleaning":
+        "Oven and appliance cleaning for Altrincham kitchens, including the large range cookers common in Hale and Bowdon homes.",
+      "carpet-cleaning":
+        "Carpet and upholstery cleaning for Altrincham homes, from town-centre flats to large detached houses in Hale Barns.",
+      "bars-restaurants":
+        "Out-of-hours deep cleans for Altrincham Market traders, town-centre bars and Hale restaurants, keeping kitchens compliant.",
+      "post-construction":
+        "After-builders cleans for Altrincham's new-build developments and home extensions around Timperley and Broadheath.",
+    },
+    faqs: [
+      {
+        question: "Do you clean large detached homes in Hale and Bowdon?",
+        answer:
+          "Yes. Larger homes are a big part of our Altrincham work — multiple bathrooms, big kitchens and range cookers all get the same detailed treatment.",
+      },
+      {
+        question: "How does hard water affect cleaning in Altrincham?",
+        answer:
+          "WA14 and WA15 have hard water, so limescale builds up quickly on taps, shower screens and kettles. Our deep clean includes proper descaling rather than just a wipe-down.",
+      },
+      {
+        question: "Do you cover Timperley and Broadheath as well as Altrincham town centre?",
+        answer:
+          "We cover the whole WA14 and WA15 area, including Timperley, Broadheath, Hale, Hale Barns and Bowdon.",
+      },
+    ],
+  },
+
   stockport: {
     name: "Stockport",
     intro:
-      "Stockport's Victorian terraces, its growing cluster of town-centre apartments and the family streets of Heaton Moor and Bramhall all fall within our patch. We clean across the borough, from the Market Place regeneration area to the quieter suburbs on the Cheshire edge.",
+      "Stockport is a borough of two halves, and we clean both. The Victorian and Edwardian terraces around Edgeley, Davenport and Heaton Chapel come with older plumbing, single-glazed bays and the hard-water scale that comes off the Pennine-fed supply — deep cleans there are about descaling and getting into the quirks of period joinery. The newer town-centre apartments around the Market Place regeneration and the mill conversions along the Peak Forest Canal need a different approach: sealed units, communal corridors and concierge access. Out towards Bramhall, Cheadle and Marple the jobs are larger family houses and the occasional new-build, where the priority is a dependable regular clean rather than a one-off. The M60 and the Viaduct sit between all of it, so we route the day around the borough rather than the other way round.",
     areas: [
       "Stockport Town Centre",
       "Heaton Moor",
@@ -254,16 +355,6 @@ export const cityContent: Record<string, CityContent> = {
           "Yes. The new apartment blocks around Stockport Market Place and the town centre are regular jobs for us, including concierge buildings.",
       },
     ],
-    dynamicSections: {
-      story:
-        "Manchester is a city of reinvention, and its housing stock shows it. The red-brick mills of Ancoats and the Northern Quarter have become loft apartments with original iron columns and floor-to-ceiling windows; a mile out, the Victorian terraces of Levenshulme, Withington and Chorlton still have their original coving, sash windows and coal-fire hearths. We clean across that whole spread — concierge blocks in M1-M4, student lets off the Oxford Road corridor, and family semis out towards Didsbury and Chorlton. It's the same vetted, insured team whichever postcode you're in, but the job changes: a glass-fronted Northern Quarter apartment needs different care from a 1900s terrace in Levenshulme with hard-water limescale and original plaster.",
-      process:
-        "Every Manchester clean starts with a short walkthrough — in person for larger jobs, or a video survey for standard domestic cleans — so we quote against what's actually there rather than a generic size band. For city-centre apartment blocks in M1-M4 we book concierge access and check parking rules before the visit so nothing stalls on the day. Regular clients get the same cleaner each visit where possible; deep cleans and end-of-tenancy jobs are two-person teams with a written checklist covering limescale, oven interiors, skirting, and inside-window glass. Student changeovers around Fallowfield and Withington are scheduled to the academic calendar, with a fixed turnaround slot between tenancies.",
-      areas:
-        "We work the full Manchester spread: the City Centre and Northern Quarter (M1-M4), Ancoats and New Islington (M4), Hulme and Moss Side (M15), Fallowfield and Rusholme (M14), Withington (M20), Levenshulme (M19), Chorlton (M21), and Didsbury (M20). City-centre and Northern Quarter jobs are usually weekday-daytime for offices and early-evening for apartments; the residential streets in Didsbury, Chorlton and Levenshulme are mostly weekday mornings and Saturday slots. If you're on the border with Salford or Trafford we'll still quote — just tell us the postcode when you enquire.",
-      reviews:
-        "Manchester clients tend to mention two things: reliability in the city-centre high-rises (where a missed slot means a wasted concierge booking) and how much the deep clean actually shifts on older Ancoats and Levenshulme terraces. Landlords around the Oxford Road corridor use us for the summer changeover because the checklist is written down and the deposit-standard clean is consistent flat to flat. We don't cherry-pick postcodes — a Levenshulme terrace gets the same team and the same checklist as a Northern Quarter penthouse.",
-    },
   },
 
   'salford-quays': {
