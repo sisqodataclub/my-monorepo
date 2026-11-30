@@ -159,18 +159,50 @@ function ServiceFeatures({ data }: { data: ServiceData }) {
 }
 
 /* ================= PRICING ================= */
+const PRICING_TIERS = [
+  { size: "1 Bedroom", price: "from £100", detail: "Studio / 1-bed flat or apartment" },
+  { size: "2 Bedrooms", price: "from £140", detail: "2-bed house or apartment" },
+  { size: "3 Bedrooms", price: "from £180", detail: "3-bed house or larger flat" },
+  { size: "4+ Bedrooms", price: "from £230", detail: "4-bed+ house, HMO or large property" },
+];
+
 function PricingSection({ cityName }: { cityName?: string }) {
   return (
-    <section className="w-full max-w-6xl mx-auto px-6 py-20">
+    <section id="pricing" className="w-full max-w-5xl mx-auto px-6 py-24">
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">
+        <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6">
           Simple, Transparent Pricing{cityName ? ` in ${cityName}` : ""}
         </h2>
-        <div className="w-24 h-1.5 bg-green-500 mx-auto rounded mb-6" />
-        <p className="text-slate-600 text-lg">
-          Fixed upfront quotes — no hidden fees. Contact us for a quote tailored to your property.
+        <div className="w-24 h-1.5 bg-green-500 mx-auto rounded-full mb-6" />
+        <p className="text-slate-500 text-lg md:text-xl max-w-3xl mx-auto">
+          Fixed, upfront prices{cityName ? ` for ${cityName}` : ""} — starting from £100. Final price confirmed after a short walkthrough or video survey.
         </p>
       </div>
+
+      <div className="overflow-hidden rounded-3xl border border-slate-100 shadow-sm bg-white">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="bg-slate-50">
+              <th className="px-6 py-4 text-sm font-black uppercase tracking-wide text-slate-700">Property size</th>
+              <th className="px-6 py-4 text-sm font-black uppercase tracking-wide text-slate-700">Typical coverage</th>
+              <th className="px-6 py-4 text-sm font-black uppercase tracking-wide text-slate-700 text-right">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PRICING_TIERS.map((tier, i) => (
+              <tr key={i} className="border-t border-slate-100 hover:bg-green-50/40 transition-colors">
+                <td className="px-6 py-5 font-bold text-slate-900">{tier.size}</td>
+                <td className="px-6 py-5 text-slate-600 text-sm">{tier.detail}</td>
+                <td className="px-6 py-5 text-right font-black text-green-700">{tier.price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <p className="mt-8 text-center text-slate-500 text-sm">
+        Prices are a starting guide and depend on condition, add-ons and access. Get a firm quote before you book.
+      </p>
     </section>
   );
 }
@@ -236,9 +268,15 @@ export default function DynamicServicePage({
           </StoryCard>
         );
       case "about": {
+        const override = serviceSlug
+          ? serviceCityOverrides[serviceSlug]?.[cityKey]
+          : undefined;
         const aboutText =
           cityKey === "manchester"
-            ? serviceCityOverrides["deep-cleaning"]?.[cityKey]?.about
+            ? override?.about ??
+              (override
+                ? `${override.heroSubtitle ?? data.heroSubtitle} ${override.whyChooseUs?.[0] ?? ""}`.trim()
+                : undefined)
             : undefined;
         if (!aboutText) return null;
         return (
