@@ -27,20 +27,21 @@ export interface ServiceData {
 // has a Manchester override; other services fall back to the shared copy above.
 export const serviceCityOverrides: Record<
   string,
-  Record<string, { heroSubtitle?: string; ctaPrimaryText?: string; whyChooseUs?: string[]; featureCards?: FeatureCard[] }>
+  Record<string, { heroSubtitle?: string; ctaPrimaryText?: string; about?: string; whyChooseUs?: string[]; featureCards?: FeatureCard[] }>
 > = {
   "deep-cleaning": {
     manchester: {
       heroSubtitle:
         "What's Included in a Manchester Deep Clean",
       ctaPrimaryText:
-        "Whether you live in a city-centre high-rise, a North Manchester family semi, or a South Manchester Victorian terrace, our local M9-based team covers every room.",
+        "Local M9 base. 30-minute reach across M postcodes. Fixed, upfront pricing.",
       whyChooseUs: [
         "Local M9-based team — no national-franchise subcontracting",
         "DBS-checked, fully insured cleaners on every job",
         "Fixed, upfront prices with no hidden extras",
         "Eco-friendly products safe for children and pets",
       ],
+      about: "Our deep cleaning service covers all of Manchester — not just our M9 base. From city-centre apartments to family homes across North, South, East and West Manchester, our local team handles kitchens, bathrooms and every room in between, with hard-water and mineral-deposit awareness built into every visit. Fixed, upfront pricing and 30-minute reach across M postcodes.",
       featureCards: [
         {
           title: "Kitchen",
