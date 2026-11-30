@@ -3,6 +3,7 @@
 
 import { Link } from "react-router";
 import type { ServiceData } from "./servicesContent";
+import { serviceCityOverrides } from "./servicesContent";
 import type { CityContent } from "./cityContent";
 import { useContactModal } from "../../context/ContactModalContext";
 
@@ -273,6 +274,29 @@ export default function DynamicServicePage({
       <StoryCard bgImage={HeroImage} isAboveFold>
         <ServiceHero data={data} />
       </StoryCard>
+
+      {/* Manchester-only About Us section */}
+      {(() => {
+        const cityKey = (data.cityName ?? "").toLowerCase();
+        const aboutText =
+          cityKey === "manchester"
+            ? serviceCityOverrides["deep-cleaning"]?.[cityKey]?.about
+            : undefined;
+        if (!aboutText) return null;
+        return (
+          <StoryCard className="bg-slate-50">
+            <div className="max-w-4xl mx-auto text-center">
+              <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6">
+                About Our Manchester Service
+              </h2>
+              <div className="w-24 h-1.5 bg-green-500 mx-auto rounded mb-8" />
+              <p className="text-slate-600 text-lg md:text-xl leading-relaxed">
+                {aboutText}
+              </p>
+            </div>
+          </StoryCard>
+        );
+      })()}
 
       {/* Manchester-only geography section */}
       {(data.cityName ?? "").toLowerCase() === "manchester" &&
