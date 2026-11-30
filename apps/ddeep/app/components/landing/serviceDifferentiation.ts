@@ -1,1 +1,1 @@
-__READ_FROM_FILE__
+__READ_FROM_FILE__:/tmp/serviceDiff_good.ts
