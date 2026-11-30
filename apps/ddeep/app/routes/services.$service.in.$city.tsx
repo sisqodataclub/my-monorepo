@@ -9,9 +9,9 @@ import { getSeoMeta } from "../utils/seo";
 
 // Hyper-local city-service pages are only live for these two cities.
 // All other cities 301-redirect to the generic service page.
-const LIVE_CITY_SERVICE_CITIES = new Set(["manchester", "stockport"]);
+const LIVE_CITY_SERVICE_CITIES = new Set(["manchester"]);
 
-// Within Manchester + Stockport, only these six service combos keep a
+// Within Manchester, only these six service combos keep a
 // dedicated hyper-local page. Every other service x city combo 301-redirects
 // to the generic /services/<service>/ page (same pattern as retired cities).
 const LIVE_CITY_SERVICES = new Set([
@@ -45,7 +45,7 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
   }
 
   // Within the two live cities, only the six kept service combos stay live.
-  // Every other service x {manchester, stockport} combo 301-redirects.
+  // Every other service x {manchester} combo 301-redirects.
   if (!LIVE_CITY_SERVICES.has(slug)) {
     throw redirect(`/services/${slug}/`, { status: 301 });
   }

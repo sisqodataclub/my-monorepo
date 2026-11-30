@@ -375,7 +375,7 @@ export default function LocationHub() {
             return (
               <Link
                 key={idx}
-                to={(citySlug === 'manchester' || citySlug === 'stockport') ? `/services/${service.slug}/in/${citySlug}/` : `/services/${service.slug}/`}
+                to={citySlug === 'manchester' ? `/services/${service.slug}/in/${citySlug}/` : `/services/${service.slug}/`}
                 className="group relative flex flex-col min-h-[44px] bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 ring-1 ring-transparent shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.12)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-green-200 hover:shadow-[0_2px_4px_rgba(15,23,42,0.05),0_18px_40px_-16px_rgba(22,163,74,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2"
               >
                 <div className="w-11 h-11 shrink-0 bg-gradient-to-br from-green-50 to-emerald-100 rounded-xl flex items-center justify-center mb-5 ring-1 ring-green-100">
