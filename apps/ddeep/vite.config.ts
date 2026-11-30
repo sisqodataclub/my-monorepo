@@ -74,11 +74,13 @@ export default defineConfig({
         });
 
         // 4. Hyper-Local Service pages (/services/[service]/in/[city]/)
-        // Restricted to Manchester + Stockport AND to the six kept service
-        // combos. Every other service x city combo 301-redirects to the
-        // generic /services/<service>/ page, so it must not appear here.
-        const sitemapCities = ["manchester", "stockport"];
-        const sitemapServices = [
+        // Only Manchester x {six live services} combos return 200. Every
+        // other city/service combo 301-redirects to /services/<slug>/, so
+        // it must NOT be advertised in the sitemap. Keep this list in sync
+        // with LIVE_CITY_SERVICE_CITIES / LIVE_CITY_SERVICES in
+        // app/routes/services.$service.in.$city.tsx.
+        const SITEMAP_CITY_SERVICE_CITIES = ["manchester"];
+        const SITEMAP_CITY_SERVICES = [
           "end-of-tenancy-cleaning",
           "deep-cleaning",
           "regular-cleaning",
@@ -86,8 +88,8 @@ export default defineConfig({
           "carpet-cleaning",
           "student-accommodation",
         ];
-        sitemapServices.forEach((serviceSlug) => {
-          sitemapCities.forEach((citySlug) => {
+        SITEMAP_CITY_SERVICES.forEach((serviceSlug) => {
+          SITEMAP_CITY_SERVICE_CITIES.forEach((citySlug) => {
             pages.push({
               url: `/services/${serviceSlug}/in/${citySlug}/`,
               priority: "0.6",
