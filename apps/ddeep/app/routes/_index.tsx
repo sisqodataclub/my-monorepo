@@ -36,8 +36,8 @@ export const meta: MetaFunction = () => {
 
   // Return SEO tags WITHOUT the schemas – they are in the component
   return getSeoMeta({
-    title: "Instant Quote | 5★ | Deep Cleaning, Regular Cleaning, End of Tenancy | Manchester & Liverpool",
-    description: "Expert deep cleaning, regular domestic, end of tenancy, office, carpet, oven, after builders & more in Manchester, Liverpool, Salford, Oldham, Bolton, Stockport, Warrington, Rochdale, Bury, Wigan, Trafford & Tameside. Fully insured, vetted teams. Get your free quote in 60 seconds.",
+    title: "Deep Cleaning Manchester & Greater Manchester | D DEEP Cleaning Services",
+    description: "Expert deep cleaning across Manchester & Greater Manchester. End of tenancy, office, carpet & oven cleaning. Fully insured, vetted teams. Free quote in 60s.",
     url: "https://www.ddeepcleaningservices.com/",
     image: "https://www.ddeepcleaningservices.com/favicon.svg", 
     keywords: fullKeywords
