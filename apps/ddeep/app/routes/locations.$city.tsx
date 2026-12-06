@@ -11,6 +11,7 @@ import HomeGallery from "../components/home/HomeGallery"; // ✅ 1. Imported Hom
 import { HomeFAQ } from "../components/HomeFAQ";
 import { FaArrowRight, FaMapMarkerAlt, FaShieldAlt, FaLeaf, FaCertificate, FaCheckCircle } from "react-icons/fa";
 import HeroImage from "../assets/bg.jpg";
+import ManchesterServices from "../components/home/ManchesterServices";
 
 function formatCityName(slug: string) {
   return slug.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
@@ -393,6 +394,9 @@ export default function LocationHub() {
           })}
         </div>
       </section>
+
+      {/* Manchester Services — exact-match anchors (additive) */}
+      {citySlug === "manchester" && <ManchesterServices />}
 
       {/* Map Embed */}
       <section className="py-16 px-6 max-w-7xl mx-auto">

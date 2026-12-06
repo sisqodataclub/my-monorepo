@@ -51,6 +51,7 @@ import HomeHero from "../components/home/HomeHero";
 import HomeReviews from "../components/home/HomeReviews";
 import HomeGallery from "../components/home/HomeGallery"; // ✅ Added Gallery Import
 import HomeServices from "../components/home/HomeServices";
+import ManchesterServices from "../components/home/ManchesterServices";
 import HomeProcess from "../components/home/HomeProcess";
 import HomeAreas from "../components/home/HomeAreas";
 import HomeCTA from "../components/home/HomeCTA";
@@ -190,6 +191,7 @@ export default function HomePage() {
       <StoryCard><HomeGallery /></StoryCard>
       
       <StoryCard><HomeServices /></StoryCard>
+      <StoryCard><ManchesterServices /></StoryCard>
       <StoryCard><HomeProcess /></StoryCard>
       <StoryCard><HomeAreas /></StoryCard>
       <StoryCard><HomeFAQ faqs={homepageFaqs} /></StoryCard>
