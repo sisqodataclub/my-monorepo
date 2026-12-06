@@ -12,27 +12,16 @@ export const links: LinksFunction = () => [
 
 export const meta: MetaFunction = () => {
   return [
-    { title: "D Deep Cleaning Services | Professional Cleaning in Manchester, Liverpool & Salford" },
-    { name: "description", content: "Professional cleaning services in Manchester, Liverpool, Salford and the North West. End of tenancy cleaning, carpet cleaning, office cleaning and more. Contact us at clean@ddeepcleaningservices.com" },
+    { title: "D DEEP Cleaning Services | Deep Cleaning in Manchester & Greater Manchester" },
+    { name: "description", content: "Professional deep cleaning across Manchester & Greater Manchester. End of tenancy, office, carpet & oven cleaning. Fully insured, vetted teams." },
     { name: "robots", content: "index, follow" },
     { rel: "canonical", href: "https://www.ddeepcleaningservices.com/" },
-    { property: "og:title", content: "D Deep Cleaning Services | Professional Cleaning in Manchester, Liverpool & Salford" },
-    { property: "og:description", content: "Professional cleaning services in Manchester, Liverpool, Salford and the North West." },
+    { property: "og:title", content: "D DEEP Cleaning Services | Deep Cleaning in Manchester & Greater Manchester" },
+    { property: "og:description", content: "Professional deep cleaning across Manchester & Greater Manchester. End of tenancy, office, carpet & oven cleaning." },
     { property: "og:type", content: "website" },
     { property: "og:url", content: "https://www.ddeepcleaningservices.com/" },
     { property: "og:site_name", content: "D Deep Cleaning Services" },
   ];
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "D Deep Cleaning Services",
-  "email": "clean@ddeepcleaningservices.com",
-  "areaServed": ["Manchester", "Liverpool", "Salford", "North West"],
-  "url": "https://www.ddeepcleaningservices.com/",
-  "telephone": "",
-  "priceRange": "££",
 };
 
 export default function App() {
@@ -43,7 +32,6 @@ export default function App() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
         <ContactModalProvider>
