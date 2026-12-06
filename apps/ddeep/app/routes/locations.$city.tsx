@@ -395,9 +395,6 @@ export default function LocationHub() {
         </div>
       </section>
 
-      {/* Manchester Services — exact-match anchors (additive) */}
-      {citySlug === "manchester" && <ManchesterServices />}
-
       {/* Map Embed */}
       <section className="py-16 px-6 max-w-7xl mx-auto">
         <div className="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm overflow-hidden">
@@ -416,6 +413,9 @@ export default function LocationHub() {
       </section>
 
       <HomeFAQ faqs={pageContent?.faqs ?? []} />
+
+      {/* Manchester Services — exact-match anchors (additive) */}
+      {citySlug === "manchester" && <ManchesterServices />}
 
       {/* Visible NAP Block */}
       <section className="py-12 px-6 max-w-7xl mx-auto">
