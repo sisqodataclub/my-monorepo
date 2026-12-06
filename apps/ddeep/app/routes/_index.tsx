@@ -55,6 +55,7 @@ import HomeProcess from "../components/home/HomeProcess";
 import HomeAreas from "../components/home/HomeAreas";
 import HomeCTA from "../components/home/HomeCTA";
 import { HomeFAQ } from "../components/HomeFAQ";
+import ManchesterServices from "../components/home/ManchesterServices";
 import StoryCard from "../components/home/StoryCard";
 import ScrollProgress from "../components/home/ScrollProgress";
 
@@ -192,6 +193,7 @@ export default function HomePage() {
       <StoryCard><HomeServices /></StoryCard>
       <StoryCard><HomeProcess /></StoryCard>
       <StoryCard><HomeAreas /></StoryCard>
+      <StoryCard><ManchesterServices /></StoryCard>
       <StoryCard><HomeFAQ faqs={homepageFaqs} /></StoryCard>
       <StoryCard><HomeCTA /></StoryCard>
       <ScrollProgress />
