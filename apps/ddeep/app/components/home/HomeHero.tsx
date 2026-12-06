@@ -37,15 +37,15 @@ export default function HomeHero() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/20 border border-green-500/30 backdrop-blur-md mb-3 lg:mb-6 mx-auto lg:mx-0">
               <span className="flex h-2 w-2 rounded-full bg-green-400"></span>
               <span className="text-green-300 text-[10px] sm:text-sm font-semibold tracking-wide uppercase">
-                #1 Professional Cleaners in Manchester & Liverpool
+                #1 Professional Cleaners in Manchester & Greater Manchester
               </span>
             </div>
 
             {/* Headline */}
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight tracking-tight">
-              Expert Deep Cleaning, <br />
+              Expert Deep Cleaning in Manchester, <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-300">
-                Manchester & Liverpool.
+                Greater Manchester & the North West.
               </span>
             </h1>
 
