@@ -7,61 +7,61 @@ import {
 const services = [
   {
     title: "Deep Cleaning",
-    description: "Professional deep cleaning services for Manchester & Liverpool homes. A total top-to-bottom hygiene reset.",
+    description: "DBS-checked, fully insured deep cleaning for Manchester homes and businesses — a thorough top-to-bottom reset that tackles built-up grime, limescale and hidden dirt with eco-friendly products.",
     slug: "/services/deep-cleaning/",
     icon: FaBroom
   },
   {
     title: "Regular Cleaning",
-    description: "Weekly or fortnightly domestic cleaning. Reliable housekeeping to keep your sanctuary consistent.",
+    description: "Weekly or fortnightly home cleaning from DBS-checked, insured cleaners who know Manchester homes — 5-star service, eco-friendly products and a cleaner you can actually trust.",
     slug: "/services/regular-cleaning/",
     icon: FaHome
   },
   {
     title: "End of Tenancy",
-    description: "Guaranteed move-out cleaning to secure your deposit. Agency-approved checklists for tenants and landlords.",
+    description: "DBS-checked, fully insured cleaners delivering 5-star end of tenancy cleans across Manchester, Salford and the North West — with a re-clean guarantee for landlords and letting agents.",
     slug: "/services/end-of-tenancy-cleaning/",
     icon: FaBoxOpen
   },
   {
     title: "Appliance Cleaning",
-    description: "Specialist oven, hob, and fridge cleaning. Professional degreasing for all domestic and commercial machinery.",
+    description: "Specialist oven, hob and fridge cleaning for Manchester homes and commercial kitchens — DBS-checked, insured technicians, 5-star results and eco-friendly degreasing products.",
     slug: "/services/appliances-cleaning/",
     icon: FaSnowflake
   },
   {
     title: "Carpet Cleaning",
-    description: "Professional hot water extraction carpet cleaning. Deep stain removal and allergen neutralisation.",
+    description: "Hot-water extraction carpet cleaning for Manchester homes and offices — DBS-checked, insured technicians, 5-star results and eco-friendly solutions that lift stains and odours.",
     slug: "/services/carpet-cleaning/",
     icon: FaLayerGroup
   },
   {
     title: "Office Cleaning",
-    description: "Commercial office cleaning services. Boost productivity with a spotless, professional work environment.",
+    description: "Out-of-hours office cleaning for Manchester, Salford and the North West — DBS-checked, fully insured teams delivering 5-star standards with eco-friendly products.",
     slug: "/services/office-cleaning/",
     icon: FaBuilding
   },
   {
     title: "After Builders Cleaning",
-    description: "Specialist post-construction cleaning. Removing dust, debris, and fine particles after the builders leave.",
+    description: "Specialist post-construction cleaning for Manchester renovations and new builds — DBS-checked, insured teams removing dust, debris and fine particles ready for handover.",
     slug: "/services/post-construction/",
     icon: FaHardHat
   },
   {
     title: "Hospitality Hygiene",
-    description: "Deep cleaning for bars, restaurants, and kitchens. Ensure hygiene compliance and food safety standards.",
+    description: "Deep cleaning for bars, restaurants and commercial kitchens across Manchester — DBS-checked, insured teams ensuring hygiene compliance and food-safety standards.",
     slug: "/services/bars-restaurants/",
     icon: FaUtensils
   },
   {
     title: "Student Accommodation",
-    description: "Turnaround cleaning for student halls and HMO shared flats across Manchester and Liverpool.",
+    description: "End-of-term and summer turnaround cleaning for Manchester student halls and flats — DBS-checked, insured cleaners, 5-star standards and eco-friendly products.",
     slug: "/services/student-accommodation/",
     icon: FaGraduationCap
   },
   {
     title: "Healthcare & Clinical Cleaning",
-    description: "CQC-compliant clinical cleaning for hospitals, dental clinics, and medical facilities.",
+    description: "CQC-compliant clinical cleaning for Manchester hospitals, dental clinics and medical facilities — DBS-checked, insured teams delivering 5-star hygiene standards.",
     slug: "/services/healthcare-cleaning/",
     icon: FaHospitalSymbol
   },
