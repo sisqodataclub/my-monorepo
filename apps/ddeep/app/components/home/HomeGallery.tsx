@@ -160,9 +160,9 @@ export default function HomeGallery({ filterCategory, hideHeader = false }: Home
                   </span>
                 )}
                 {img.title && (
-                  <h3 className="text-white font-semibold text-xs sm:text-sm line-clamp-1">
+                  <figcaption className="text-white font-semibold text-xs sm:text-sm line-clamp-1">
                     {img.title}
-                  </h3>
+                  </figcaption>
                 )}
               </div>
             </button>

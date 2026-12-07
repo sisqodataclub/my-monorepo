@@ -191,7 +191,7 @@ function PricingSection({ cityName }: { cityName?: string }) {
           <tbody>
             {PRICING_TIERS.map((tier, i) => (
               <tr key={i} className="border-t border-slate-100 hover:bg-green-50/40 transition-colors">
-                <td className="px-6 py-5 font-bold text-slate-900">{tier.size}</td>
+                <td className="px-6 py-5 font-bold text-slate-900"><h3 className="m-0 text-base font-bold text-slate-900">{tier.size}</h3></td>
                 <td className="px-6 py-5 text-slate-600 text-sm">{tier.detail}</td>
                 <td className="px-6 py-5 text-right font-black text-green-700">{tier.price}</td>
               </tr>

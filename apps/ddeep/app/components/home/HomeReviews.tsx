@@ -192,7 +192,7 @@ function ReviewCard({ review }: { review: HomeReview }) {
           {review.name.charAt(0)}
         </div>
         <div>
-          <p className="text-green-950 font-bold text-xs md:text-sm leading-tight">{review.name}</p>
+          <h3 className="text-green-950 font-bold text-xs md:text-sm leading-tight m-0">{review.name}</h3>
           <p className="text-slate-400 text-[10px] md:text-xs">{review.role}</p>
         </div>
       </div>
