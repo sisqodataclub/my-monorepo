@@ -88,7 +88,7 @@ function ServiceHero({ data }: { data: ServiceData & { cityName?: string; pageCo
 
       {/* H1 now includes dynamic location (or the unique per-city H1) */}
       <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 drop-shadow-md">
-        {heading}
+        {heading}{' '}
         <span className="block text-green-400 text-xl md:text-3xl mt-4 font-bold uppercase tracking-[0.2em]">
           Professional Service
         </span>

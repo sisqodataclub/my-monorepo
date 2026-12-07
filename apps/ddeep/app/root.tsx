@@ -16,7 +16,6 @@ export const meta: MetaFunction = () => {
     { title: "D DEEP Cleaning Services | Deep Cleaning in Manchester & Greater Manchester" },
     { name: "description", content: "Professional deep cleaning across Manchester & Greater Manchester. End of tenancy, office, carpet & oven cleaning. Fully insured, vetted teams." },
     { name: "robots", content: "index, follow" },
-    { rel: "canonical", href: "https://www.ddeepcleaningservices.com/" },
     { property: "og:title", content: "D DEEP Cleaning Services | Deep Cleaning in Manchester & Greater Manchester" },
     { property: "og:description", content: "Professional deep cleaning across Manchester & Greater Manchester. End of tenancy, office, carpet & oven cleaning." },
     { property: "og:type", content: "website" },
