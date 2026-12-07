@@ -75,7 +75,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
     `${serviceData.heroTitle} in ${cityName} | 5★ D DEEP`;
   const description =
     seoOverride?.description ??
-    `Professional ${serviceData.heroTitle.toLowerCase()} in ${cityName}. ${serviceData.heroSubtitle} Fully insured, vetted cleaners. Book your free quote today.`;
+    `Expert ${serviceData.heroTitle.toLowerCase()} in ${cityName}. Vetted, insured, DBS-checked cleaners. Free quote today.`;
 
   return getSeoMeta({
     title,
@@ -151,6 +151,37 @@ export default function CityServiceRoute() {
   };
 
   // Structured data (Service + optional FAQ) for this city page
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.ddeepcleaningservices.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: "https://www.ddeepcleaningservices.com/services/",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: serviceData.heroTitle,
+        item: `https://www.ddeepcleaningservices.com/services/${slug}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: `${serviceData.heroTitle} in ${cityName}`,
+        item: `https://www.ddeepcleaningservices.com/services/${slug}/in/${citySlug}/`,
+      },
+    ],
+  };
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -197,6 +228,11 @@ export default function CityServiceRoute() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
       <DynamicServicePage key={cityName} data={{ ...localizedData, cityName, pageContent }} serviceSlug={slug} />
       <InternalLinks serviceSlug={slug} citySlug={citySlug} cityName={cityName} />
