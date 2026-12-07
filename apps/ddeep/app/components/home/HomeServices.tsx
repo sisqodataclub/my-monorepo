@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import {
   FaBroom, FaHome, FaBoxOpen, FaSnowflake, FaLayerGroup,
-  FaBuilding, FaHardHat, FaUtensils, FaGraduationCap, FaArrowRight, FaHospitalSymbol
+  FaBuilding, FaHardHat, FaUtensils, FaGraduationCap, FaArrowRight, FaHospital
 } from "react-icons/fa";
 
 const services = [
@@ -73,7 +73,7 @@ const services = [
     price: "From £100",
     description: "Clinical-grade hygiene for care homes, nursing homes, GP surgeries, dental practices, and medical clinics across Greater Manchester. DBS-checked teams follow CQC infection-control protocols, colour-coded sanitisation, and audited checklists on flexible schedules for full compliance.",
     slug: "/services/healthcare-cleaning/",
-    icon: FaHospitalSymbol
+    icon: FaHospital
   },
 ];
 
