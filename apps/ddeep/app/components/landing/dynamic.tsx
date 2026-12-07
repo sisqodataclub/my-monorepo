@@ -61,11 +61,10 @@ function ServiceHero({ data }: { data: ServiceData & { cityName?: string; pageCo
   ];
 
   // Use specific city name if available (hyper-local page), otherwise fall back to multi-city list
+  // Business focus is Manchester & Greater Manchester only.
   const locationText = data.cityName
     ? `in ${data.cityName}`
-    : data.cities?.length
-    ? `in ${data.cities.slice(0, 3).join(", ")} & North West`
-    : "";
+    : "in Manchester & Greater Manchester";
 
   // Unique per-page H1 comes from cityContent when present — use it verbatim,
   // never append locationText (the per-city H1 is authored to be the full heading).
@@ -89,7 +88,7 @@ function ServiceHero({ data }: { data: ServiceData & { cityName?: string; pageCo
 
       {/* H1 now includes dynamic location (or the unique per-city H1) */}
       <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 drop-shadow-md">
-        {heading}{" "}
+        {heading}
         <span className="block text-green-400 text-xl md:text-3xl mt-4 font-bold uppercase tracking-[0.2em]">
           Professional Service
         </span>
@@ -191,7 +190,7 @@ function PricingSection({ cityName }: { cityName?: string }) {
           <tbody>
             {PRICING_TIERS.map((tier, i) => (
               <tr key={i} className="border-t border-slate-100 hover:bg-green-50/40 transition-colors">
-                <td className="px-6 py-5 font-bold text-slate-900">{tier.size}</td>
+                <td className="px-6 py-5 font-bold text-slate-900"><h3 className="m-0 text-base font-bold text-slate-900">{tier.size}</h3></td>
                 <td className="px-6 py-5 text-slate-600 text-sm">{tier.detail}</td>
                 <td className="px-6 py-5 text-right font-black text-green-700">{tier.price}</td>
               </tr>

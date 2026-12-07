@@ -27,9 +27,9 @@ export const HomeFAQ: React.FC<HomeFAQProps> = ({ faqs = [] }) => {
             className="group border border-slate-100 bg-slate-50/50 hover:border-green-200 transition-all duration-300 rounded-2xl overflow-hidden open:border-green-500 open:bg-white open:shadow-md"
           >
             <summary className="w-full px-6 py-5 text-left flex justify-between items-center cursor-pointer focus:outline-none list-none [&::-webkit-details-marker]:hidden">
-              <span className="font-bold text-lg text-slate-800 group-hover:text-green-600 transition-colors group-open:text-green-700">
+              <h3 className="font-bold text-lg text-slate-800 group-hover:text-green-600 transition-colors group-open:text-green-700 m-0">
                 {faq.question}
-              </span>
+              </h3>
               <FaChevronDown className="text-sm text-slate-400 transition-transform duration-300 group-open:rotate-180 group-open:text-green-600" aria-hidden="true" />
             </summary>
 
