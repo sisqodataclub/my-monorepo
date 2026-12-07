@@ -86,11 +86,7 @@ export function getSeoMeta({
   if (url) {
     const canonical = normalizeCanonicalUrl(url);
     metaTags.push({ property: "og:url", content: canonical });
-    metaTags.push({
-      tag: "link",
-      rel: "canonical",
-      href: canonical,
-    } as MetaDescriptor);
+    metaTags.push({ rel: "canonical", href: canonical } as MetaDescriptor);
   }
 
   // --- Social Preview Image (with fallback) ---
