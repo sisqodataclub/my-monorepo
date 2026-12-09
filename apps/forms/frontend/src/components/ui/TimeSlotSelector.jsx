@@ -16,7 +16,7 @@ const TimeSlotSelector = ({
 }) => {
   return (
     <div className="flex flex-col mb-4">
-      <label className="text-white font-medium mb-2">
+      <label className="text-slate-900 font-medium mb-2">
         Time Slot
         {required && <span className="text-red-400 ml-1">*</span>}
       </label>
@@ -25,7 +25,7 @@ const TimeSlotSelector = ({
         value={value}
         required={required}
         onChange={(e) => onChange(e.target.value)}
-        className="bg-gray-800/60 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500"
+        className="bg-white text-slate-900 px-4 py-3 rounded-lg border border-slate-300 focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none"
       >
         <option value="">Select time slot...</option>
         {TIME_SLOTS.map((slot) => (
