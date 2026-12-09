@@ -1,31 +1,26 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { slideIn } from "../../utils/motion";
 
+// Brand-consistent layout wrapper — white card on soft slate background.
 const GlassLayout = ({ title, subtitle, children }) => {
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 bg-white overflow-hidden">
-      <motion.div
-        variants={slideIn("up", "tween", 0.2, 1)}
-        className="relative w-full sm:max-w-xl bg-white rounded-none sm:rounded-3xl px-0 sm:p-8 shadow-none sm:shadow-xl border border-slate-100 z-10"
-      >
+    <div className="relative w-full flex items-start justify-center">
+      <div className="w-full bg-white rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm px-4 py-5 sm:p-6">
         {(title || subtitle) && (
-          <div className="mb-6 sm:mb-8 text-center">
+          <div className="mb-4 sm:mb-6 text-center">
             {title && (
-              <h2 className="text-xl sm:text-3xl lg:text-4xl font-bold text-slate-900">
+              <h2 className="text-lg sm:text-2xl font-bold text-slate-900 break-words">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="mt-2 text-xs sm:text-base text-slate-600">
+              <p className="mt-1 text-xs sm:text-sm text-slate-600 break-words">
                 {subtitle}
               </p>
             )}
           </div>
         )}
-
         {children}
-      </motion.div>
+      </div>
     </div>
   );
 };
