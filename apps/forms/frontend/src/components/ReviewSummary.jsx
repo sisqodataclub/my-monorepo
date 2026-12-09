@@ -29,19 +29,19 @@ export default function ReviewSummary({
 
   return (
     <div>
-      <h2 className="text-2xl font-bold text-white mb-4">
+      <h2 className="text-2xl font-bold text-slate-900 mb-4">
         Summary
       </h2>
 
       {error && (
-        <div className="bg-red-900/20 border border-red-500/30 text-red-400 p-4 rounded-xl mb-6">
+        <div className="bg-red-50 border border-red-200 text-red-600 p-4 rounded-xl mb-6">
           Error: {error}
         </div>
       )}
 
       {/* ✅ Use the clean breakdown array from Django! */}
-      <table className="w-full text-slate-800 mb-6 bg-black/60 rounded-xl overflow-hidden">
-        <thead className="bg-white">
+      <table className="w-full text-slate-800 mb-6 bg-slate-50 rounded-xl overflow-hidden">
+        <thead className="bg-slate-100">
           <tr>
             <th className="px-4 py-3 text-left">Item</th>
             <th className="px-4 py-3 text-center">Qty</th>
