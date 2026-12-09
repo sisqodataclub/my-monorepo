@@ -35,7 +35,7 @@ export default function WizardNavigation({
         {stepIndex > 0 && (
           <button
             onClick={goPrev}
-            className="bg-green-600 px-4 py-2 rounded-lg text-white"
+            className="bg-green-600 px-4 py-2 rounded-lg text-slate-900"
           >
             ⬅ Previous
           </button>
@@ -44,7 +44,7 @@ export default function WizardNavigation({
         {/* ⟳ Reset */}
         <button
           onClick={resetAll}
-          className="bg-yellow-500 px-4 py-2 rounded-lg text-white"
+          className="bg-amber-500 px-4 py-2 rounded-lg text-slate-900"
         >
           ⟳ Reset
         </button>
@@ -54,9 +54,9 @@ export default function WizardNavigation({
           <button
             onClick={goNext}
             disabled={disabled}
-            className={`px-4 py-2 rounded-lg text-white transition ${
+            className={`px-4 py-2 rounded-lg text-slate-900 transition ${
               disabled
-                ? "bg-gray-500 cursor-not-allowed"
+                ? "bg-slate-300 cursor-not-allowed"
                 : isSecondLast
                 ? "bg-green-600 hover:bg-green-500"
                 : "bg-green-600 hover:bg-green-600"

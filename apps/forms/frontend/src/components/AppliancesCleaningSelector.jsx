@@ -29,8 +29,8 @@ const AppliancesCleaningSelector = ({ values, setValues, appliancesServices }) =
               whileHover={{ scale: 1.02 }}
               className={`relative flex items-center justify-between p-4 rounded-xl border transition-all ${
                 active
-                  ? "bg-green-600 border-green-500 text-white shadow-lg"
-                  : "bg-white border-gray-600 text-slate-800 hover:bg-slate-100"
+                  ? "bg-green-600 border-green-500 text-slate-900 shadow-lg"
+                  : "bg-white border-slate-300 text-slate-800 hover:bg-slate-100"
               }`}
             >
               <div className="flex flex-col">
@@ -39,14 +39,14 @@ const AppliancesCleaningSelector = ({ values, setValues, appliancesServices }) =
               <div className="flex items-center gap-3 relative z-10">
                 <button
                   onClick={() => updateCount(item.id, -1)}
-                  className="px-3 py-1 bg-slate-100 hover:bg-gray-600 rounded-lg text-white font-bold transition-colors"
+                  className="px-3 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-900 font-bold transition-colors"
                 >
                   –
                 </button>
                 <span className="min-w-[24px] text-center text-lg font-semibold">{count}</span>
                 <button
                   onClick={() => updateCount(item.id, 1)}
-                  className="px-3 py-1 bg-green-600 hover:bg-green-500 rounded-lg text-white font-bold transition-colors"
+                  className="px-3 py-1 bg-green-600 hover:bg-green-500 rounded-lg text-slate-900 font-bold transition-colors"
                 >
                   +
                 </button>

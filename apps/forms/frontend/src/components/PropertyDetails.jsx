@@ -22,13 +22,13 @@ const InputField = ({
   const inputId = `field-${name}`;
 
   const baseInputStyles =
-    "bg-white text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none transition-all w-full placeholder-gray-500";
+    "bg-white text-slate-900 px-4 py-3 rounded-lg border border-slate-300 focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none transition-all w-full placeholder-gray-500";
 
   return (
     <div className={`flex flex-col mb-4 ${className}`}>
-      <label htmlFor={inputId} className="text-white font-medium mb-2 text-sm tracking-wide">
+      <label htmlFor={inputId} className="text-slate-900 font-medium mb-2 text-sm tracking-wide">
         {label}
-        {required && <span className="text-red-400 ml-1" aria-hidden="true">*</span>}
+        {required && <span className="text-red-600 ml-1" aria-hidden="true">*</span>}
       </label>
 
       {type === "select" ? (

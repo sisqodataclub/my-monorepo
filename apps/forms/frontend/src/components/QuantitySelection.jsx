@@ -102,7 +102,7 @@ const QuantitySelection = ({ selectedAreas, setSelectedAreas, quantities, setQua
   if (selectedAreas.length === 0 && Object.values(quantities).every((q) => q === 0)) {
     return (
       <GlassLayout title="Room Quantities" subtitle="No areas selected">
-        <div className="text-yellow-400 text-center py-8">
+        <div className="text-green-600 text-center py-8">
           Please go back and select at least one area to clean.
         </div>
       </GlassLayout>
