@@ -35,7 +35,7 @@ export default function WizardNavigation({
         {stepIndex > 0 && (
           <button
             onClick={goPrev}
-            className="bg-blue-600 px-4 py-2 rounded-lg text-white"
+            className="bg-green-600 px-4 py-2 rounded-lg text-white"
           >
             ⬅ Previous
           </button>
@@ -59,7 +59,7 @@ export default function WizardNavigation({
                 ? "bg-gray-500 cursor-not-allowed"
                 : isSecondLast
                 ? "bg-green-600 hover:bg-green-500"
-                : "bg-blue-600 hover:bg-blue-500"
+                : "bg-green-600 hover:bg-green-600"
             }`}
           >
             {isSecondLast ? "Email Quote ✔" : "Next ➡"}

@@ -8,9 +8,9 @@ const Counter = ({ value, onChange }) => {
   const plus = () => onChange(value + 1);
   return (
     <div className="flex items-center gap-2">
-      <button onClick={minus} className="px-3 py-1 bg-gray-700 rounded text-lg font-bold text-white hover:bg-gray-600 transition">–</button>
+      <button onClick={minus} className="px-3 py-1 bg-slate-100 rounded text-lg font-bold text-white hover:bg-gray-600 transition">–</button>
       <span className="w-6 text-center text-lg font-semibold">{value}</span>
-      <button onClick={plus} className="px-3 py-1 bg-blue-500 text-white rounded text-lg font-bold hover:bg-blue-600 transition">+</button>
+      <button onClick={plus} className="px-3 py-1 bg-green-600 text-white rounded text-lg font-bold hover:bg-green-600 transition">+</button>
     </div>
   );
 };
@@ -40,8 +40,8 @@ const CleaningSelector = ({ values, setValues, carpetsServices }) => {
               whileHover={{ scale: 1.02 }}
               className={`relative flex items-center justify-between p-4 rounded-xl border transition-all ${
                 active
-                  ? "bg-blue-600 border-blue-500 text-white shadow-lg"
-                  : "bg-gray-800/60 border-gray-600 text-gray-200 hover:bg-gray-700"
+                  ? "bg-green-600 border-green-500 text-white shadow-lg"
+                  : "bg-white border-gray-600 text-slate-800 hover:bg-slate-100"
               }`}
             >
               <div className="flex flex-col">

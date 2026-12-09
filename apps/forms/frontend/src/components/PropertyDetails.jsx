@@ -22,7 +22,7 @@ const InputField = ({
   const inputId = `field-${name}`;
 
   const baseInputStyles =
-    "bg-gray-800/60 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all w-full placeholder-gray-500";
+    "bg-white text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none transition-all w-full placeholder-gray-500";
 
   return (
     <div className={`flex flex-col mb-4 ${className}`}>
@@ -124,8 +124,8 @@ const PropertyDetails = ({ details, setDetails }) => {
     <GlassLayout title="Property Details">
       
       {/* 1. Location Section */}
-      <div className="mb-8 border-b border-gray-700/50 pb-8">
-        <h3 className="text-lg font-semibold text-blue-400 mb-4">1. Location Details</h3>
+      <div className="mb-8 border-b border-slate-200/50 pb-8">
+        <h3 className="text-lg font-semibold text-green-600 mb-4">1. Location Details</h3>
         
         {/* Full width textarea for address */}
         <InputField
@@ -157,7 +157,7 @@ const PropertyDetails = ({ details, setDetails }) => {
 
       {/* 2. Property Specifics Section */}
       <div>
-        <h3 className="text-lg font-semibold text-blue-400 mb-4">2. Property Specifics</h3>
+        <h3 className="text-lg font-semibold text-green-600 mb-4">2. Property Specifics</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
           <InputField

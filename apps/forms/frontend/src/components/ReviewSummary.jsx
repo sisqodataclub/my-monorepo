@@ -40,8 +40,8 @@ export default function ReviewSummary({
       )}
 
       {/* ✅ Use the clean breakdown array from Django! */}
-      <table className="w-full text-gray-200 mb-6 bg-black/60 rounded-xl overflow-hidden">
-        <thead className="bg-gray-800">
+      <table className="w-full text-slate-800 mb-6 bg-black/60 rounded-xl overflow-hidden">
+        <thead className="bg-white">
           <tr>
             <th className="px-4 py-3 text-left">Item</th>
             <th className="px-4 py-3 text-center">Qty</th>
@@ -53,13 +53,13 @@ export default function ReviewSummary({
         <tbody className={`transition-opacity ${loading ? "opacity-50" : "opacity-100"}`}>
           {breakdown.length === 0 ? (
             <tr>
-              <td colSpan="2" className="px-4 py-4 text-center text-gray-400">
+              <td colSpan="2" className="px-4 py-4 text-center text-slate-500">
                 No items selected yet.
               </td>
             </tr>
           ) : (
             breakdown.map((line, idx) => (
-              <tr key={idx} className="border-t border-gray-800/50">
+              <tr key={idx} className="border-t border-slate-200/50">
                 <td className="px-4 py-3">{line.name}</td>
                 <td className="px-4 py-3 text-center">{line.quantity || "-"}</td>
                 {/* ❌ Price cell commented out
@@ -76,7 +76,7 @@ export default function ReviewSummary({
       {/* ❌ Quote Summary block (subtotal, fees, discount, final price) – commented out */}
       {/*
       <div className="bg-black/60 p-4 rounded-xl text-white space-y-2">
-        <div className="flex justify-between text-gray-300">
+        <div className="flex justify-between text-slate-600">
           <span>Subtotal:</span>
           <span>£{subtotal.toFixed(2)}</span>
         </div>
@@ -95,7 +95,7 @@ export default function ReviewSummary({
           </div>
         )}
 
-        <div className="flex justify-between text-xl font-bold pt-3 mt-2 border-t border-gray-700">
+        <div className="flex justify-between text-xl font-bold pt-3 mt-2 border-t border-slate-200">
           <span>Final Price:</span>
           <span>£{finalTotal.toFixed(2)}</span>
         </div>
@@ -111,7 +111,7 @@ export default function ReviewSummary({
             value={discountCode}
             onChange={(e) => setDiscountCode(e.target.value.toUpperCase())}
             placeholder="Enter discount code"
-            className="bg-gray-800/60 text-white px-4 py-3 rounded-lg w-full max-w-xs outline-none border border-gray-600 focus:border-blue-500 transition-colors"
+            className="bg-white text-white px-4 py-3 rounded-lg w-full max-w-xs outline-none border border-gray-600 focus:border-green-500 transition-colors"
           />
           {discount > 0 && (
             <p className="text-green-400 mt-2 text-sm font-medium">Valid discount applied!</p>

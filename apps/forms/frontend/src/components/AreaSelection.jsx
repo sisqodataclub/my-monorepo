@@ -28,8 +28,8 @@ const AreaSelection = ({ selectedAreas, setSelectedAreas, setCanProceed, areasSe
               key={area.id}
               className={`relative cursor-pointer select-none p-4 rounded-2xl flex items-center justify-between gap-3 transition-all duration-300 ${
                 active
-                  ? "bg-blue-600 text-white shadow-lg"
-                  : "bg-gray-800/70 text-gray-200 hover:bg-gray-700"
+                  ? "bg-green-600 text-white shadow-lg"
+                  : "bg-white text-slate-800 hover:bg-slate-100"
               }`}
             >
               <span className="text-base sm:text-lg font-medium leading-snug">{area.name}</span>
@@ -37,11 +37,8 @@ const AreaSelection = ({ selectedAreas, setSelectedAreas, setCanProceed, areasSe
                 type="checkbox"
                 checked={active}
                 onChange={() => handleToggle(area.id)}
-                className="w-5 h-5 accent-blue-400 cursor-pointer relative z-10"
+                className="w-5 h-5 accent-green-600 cursor-pointer relative z-10"
               />
-              {active && (
-                <div className="absolute inset-0 rounded-2xl pointer-events-none bg-blue-400/20 blur-xl animate-pulse" />
-              )}
             </label>
           );
         })}
