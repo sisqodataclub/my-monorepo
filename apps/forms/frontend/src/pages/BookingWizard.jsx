@@ -10,6 +10,50 @@ import api from "../api";
 import BookingSuccessModal from "../components/BookingSuccessModal";
 import { getServices } from "../lib/api";
 
+// ── Step Indicator ─────────────────────────────────────────────
+function StepIndicator({ step, stepsOrder }) {
+  const total = stepsOrder.length;
+  const currentIdx = stepsOrder.indexOf(step);
+  const current = currentIdx >= 0 ? currentIdx + 1 : 1;
+  const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+  return (
+    <nav aria-label={`Booking progress: step ${current} of ${total}`} className="w-full">
+      <div className="flex items-center justify-between mb-1.5">
+        <span className="text-xs sm:text-sm font-semibold text-slate-700">
+          Step {current} of {total}
+        </span>
+        <span className="text-xs sm:text-sm font-medium text-green-700">{pct}%</span>
+      </div>
+      <div
+        className="w-full h-2 rounded-full bg-slate-200 overflow-hidden"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={pct}
+        aria-label={`Booking progress ${pct}% complete`}
+      >
+        <div
+          className="h-full bg-green-600 transition-all duration-300 ease-out"
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+      <ol className="mt-2 hidden sm:flex items-center justify-between gap-1" aria-hidden="true">
+        {stepsOrder.map((s, i) => {
+          const done = i < currentIdx;
+          const active = i === currentIdx;
+          return (
+            <li key={s} className="flex-1">
+              <div
+                className={`h-1.5 rounded-full ${done || active ? 'bg-green-600' : 'bg-slate-200'}`}
+              />
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
 // 👇 Tenant constant (read from env, fallback to DDEEP)
 const TENANT = import.meta.env.VITE_TENANT || "DDEEP";
 
@@ -334,7 +378,7 @@ export default function BookingWizard() {
             <div className="h-6 bg-white rounded w-64 sm:w-80 mb-2 animate-pulse"></div>
             <div className="h-3 bg-white rounded w-48 sm:w-64 animate-pulse"></div>
           </header>
-          <main className="p-3 sm:p-4 lg:p-6">
+          <main className="px-3 py-4 sm:px-4 sm:py-5 lg:p-6">
             <div className="max-w-3xl mx-auto w-full pb-4">
               <div className="bg-white/40 rounded-xl border border-slate-200/50 p-4 sm:p-5 animate-pulse">
                 <div className="h-5 bg-gray-700 rounded w-1/3 mb-2"></div>
@@ -348,7 +392,7 @@ export default function BookingWizard() {
             </div>
           </main>
         </div>
-        <footer className="flex-shrink-0 p-3 lg:px-6 bg-white/95 backdrop-blur-md border-t border-slate-200 z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+        <footer className="flex-shrink-0 px-3 py-3 sm:px-4 lg:px-6 bg-white/95 backdrop-blur-md border-t border-slate-200 z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div className="max-w-3xl mx-auto w-full flex justify-between">
             <div className="h-10 bg-white rounded-lg w-20 sm:w-28 animate-pulse"></div>
             <div className="h-10 bg-white rounded-lg w-20 sm:w-28 animate-pulse"></div>
@@ -398,16 +442,19 @@ export default function BookingWizard() {
 
       <div ref={scrollContainerRef} className="flex-1 overflow-y-auto custom-scrollbar relative">
         {/* Tighter Header Padding */}
-        <header className="pt-4 pb-3 px-4 lg:px-8 bg-white/80 backdrop-blur-md border-b border-slate-200">
-          <h1 className="text-lg sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 text-center tracking-wide">
-            DDEEP CLEANING SERVICES
-          </h1>
-          <p className="text-slate-500 text-center text-[11px] sm:text-xs mt-1">Step-by-step booking with instant pricing</p>
-          {error && (
-            <div className="mt-3 bg-red-50 border border-red-500/50 text-red-200 px-3 py-1.5 rounded-lg text-center shadow-lg animate-fade-in">
-              <p className="font-semibold text-xs sm:text-sm">{error}</p>
-            </div>
-          )}
+        <header className="pt-4 pb-3 px-4 sm:px-6 lg:px-8 bg-white/90 backdrop-blur-md border-b border-slate-200">
+          <div className="max-w-3xl mx-auto w-full">
+            <h1 className="text-lg sm:text-xl font-extrabold text-green-700 text-center tracking-wide">
+              DDEEP CLEANING SERVICES
+            </h1>
+            <p className="text-slate-600 text-center text-[11px] sm:text-xs mt-1 mb-3">Step-by-step booking with instant pricing</p>
+            <StepIndicator step={step} stepsOrder={stepsOrder} />
+            {error && (
+              <div className="mt-3 bg-red-50 border border-red-300 text-red-700 px-3 py-2 rounded-lg text-center shadow-sm" role="alert">
+                <p className="font-semibold text-xs sm:text-sm">{error}</p>
+              </div>
+            )}
+          </div>
         </header>
 
         {/* Tighter Main Layout Padding */}

@@ -115,7 +115,7 @@ const QuantitySelection = ({ selectedAreas, setSelectedAreas, quantities, setQua
         {renderGroups.map((group) => (
           <div
             key={group.title}
-            className={group.isGroup ? "bg-white/40 p-4 rounded-2xl border border-slate-200/50" : ""}
+            className={group.isGroup ? "bg-slate-50 p-3 sm:p-4 rounded-2xl border border-slate-200" : ""}
           >
             {group.isGroup && (
               <h3 className="text-slate-900 font-bold text-lg mb-3 px-1">{group.title} Variations</h3>
@@ -128,20 +128,22 @@ const QuantitySelection = ({ selectedAreas, setSelectedAreas, quantities, setQua
                 return (
                   <div
                     key={item.id}
-                    className="flex justify-between items-center bg-white/80 border border-gray-600 p-4 rounded-xl"
+                    className="flex flex-wrap sm:flex-nowrap justify-between items-center gap-3 bg-white border border-slate-200 p-3 sm:p-4 rounded-xl"
                   >
-                    <span className="text-slate-900 font-medium text-md sm:text-lg">{displayName}</span>
-                    <div className="flex items-center gap-3">
+                    <span className="text-slate-900 font-medium text-base sm:text-lg break-words min-w-0">{displayName}</span>
+                    <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                       <button
                         onClick={() => decrement(item.id)}
-                        className="w-9 h-9 flex items-center justify-center bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-900 font-bold text-xl"
+                        aria-label={`Decrease ${displayName}`}
+                        className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center bg-slate-100 hover:bg-slate-200 active:bg-slate-300 rounded-lg text-slate-900 font-bold text-xl transition-colors"
                       >
                         –
                       </button>
-                      <span className="text-slate-900 font-bold text-xl min-w-[24px] text-center">{count}</span>
+                      <span className="text-slate-900 font-bold text-xl min-w-[28px] text-center tabular-nums">{count}</span>
                       <button
                         onClick={() => increment(item.id)}
-                        className="w-9 h-9 flex items-center justify-center bg-green-600 hover:bg-green-600 rounded-lg text-white font-bold text-xl shadow-lg shadow-blue-500/30"
+                        aria-label={`Increase ${displayName}`}
+                        className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center bg-green-600 hover:bg-green-700 active:bg-green-800 rounded-lg text-white font-bold text-xl shadow-sm transition-colors"
                       >
                         +
                       </button>
