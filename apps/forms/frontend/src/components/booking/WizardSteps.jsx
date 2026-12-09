@@ -56,7 +56,7 @@ export default function WizardSteps({
       return (
         <div>
           <PropertyDetails details={details} setDetails={setDetails} />
-          <PersonalDetails details={details} setDetails={setDetails} blockedDates={blockedDates} partiallyBlockedSlots={partiallyBlockedSlots} hideSchedule hidePayment />
+          <PersonalDetails details={details} setDetails={setDetails} blockedDates={blockedDates} partiallyBlockedSlots={partiallyBlockedSlots} hideSchedule />
         </div>
       );
     case 7:
@@ -73,7 +73,7 @@ export default function WizardSteps({
             <button
               onClick={handleSubmit}
               disabled={loading}
-              className={`px-6 py-3 rounded-xl text-slate-900 transition ${loading ? "bg-slate-300 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"}`}
+              className={`px-6 py-3 rounded-xl font-semibold text-white transition ${loading ? "bg-slate-400 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"}`}
             >
               {loading ? "Processing…" : "Email Quote"}
             </button>
