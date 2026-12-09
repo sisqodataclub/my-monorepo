@@ -60,13 +60,13 @@ export default function WizardSteps({
     case 9:
       return (
         <div>
-          <h2 className="text-2xl font-bold text-white mb-4">Final Confirmation</h2>
+          <h2 className="text-2xl font-bold text-slate-900 mb-4">Final Confirmation</h2>
           <ReviewSummary selectedAreas={selectedAreas} quantities={quantities} carpets={carpets} appliances={appliances} SIZED_AREAS={SIZED_AREAS} furnished_status={details.furnished_status} biohazard={details.biohazard} discountCode={discountCode} setDiscountCode={setDiscountCode} hideDiscountInput />
           <div className="mt-6">
             <button
               onClick={handleSubmit}
               disabled={loading}
-              className={`px-6 py-3 rounded-xl text-white transition ${loading ? "bg-gray-500 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"}`}
+              className={`px-6 py-3 rounded-xl text-slate-900 transition ${loading ? "bg-slate-300 cursor-not-allowed" : "bg-green-600 hover:bg-green-700"}`}
             >
               {loading ? "Processing…" : "Email Quote"}
             </button>
