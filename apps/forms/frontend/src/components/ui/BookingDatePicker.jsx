@@ -26,7 +26,7 @@ const BookingDatePicker = ({
 
   return (
     <div className="flex flex-col mb-4">
-      <label className="text-white font-medium mb-2">
+      <label className="text-slate-900 font-medium mb-2">
         Booking Date
         {required && <span className="text-red-400 ml-1">*</span>}
       </label>
@@ -37,7 +37,7 @@ const BookingDatePicker = ({
         minDate={today}
         excludeDates={blockedDates} // ⬅ blocked dates completely disabled
         placeholderText="Select a booking date"
-        className="bg-gray-800/60 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 w-full"
+        className="bg-white text-slate-900 px-4 py-3 rounded-lg border border-slate-300 focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none w-full"
         required={required}
       />
 
