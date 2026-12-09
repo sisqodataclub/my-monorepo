@@ -22,12 +22,15 @@ export default function WizardNavigation({
     // 🛡️ Safe access to details fields
     const disabled =
       (step === 2 && !canProceed) ||
-      (step === 6 && !details?.furnished_status) ||
-      (step === 8 &&
-        (!details?.name ||
-          !details?.email ||
-          /* ✅ Removed !details?.phone so it's no longer mandatory */
-          !details?.payment_method));
+      // Step 6 = 'Your details' (address + contact + property)
+      (step === 6 &&
+        (!details?.address ||
+          !details?.postcode ||
+          !details?.furnished_status ||
+          !details?.name ||
+          !details?.email)) ||
+      // Step 8 = Schedule (date + time)
+      (step === 8 && (!details?.booking_date || !details?.timeslot || !details?.payment_method));
 
     const btnBase = "inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-4 py-2.5 rounded-lg font-semibold text-sm sm:text-base transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 whitespace-nowrap";
 
