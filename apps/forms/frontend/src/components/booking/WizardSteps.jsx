@@ -52,11 +52,18 @@ export default function WizardSteps({
     case 5:
       return <CleaningSelector values={carpets} setValues={setCarpets} carpetsServices={carpetsServices} />;
     case 6:
-      return <PropertyDetails details={details} setDetails={setDetails} />;
+      // 'Your details' — address + contact in ONE screen
+      return (
+        <div>
+          <PropertyDetails details={details} setDetails={setDetails} />
+          <PersonalDetails details={details} setDetails={setDetails} blockedDates={blockedDates} partiallyBlockedSlots={partiallyBlockedSlots} hideSchedule hidePayment />
+        </div>
+      );
     case 7:
       return <ReviewSummary selectedAreas={selectedAreas} quantities={quantities} carpets={carpets} appliances={appliances} SIZED_AREAS={SIZED_AREAS} furnished_status={details.furnished_status} biohazard={details.biohazard} discountCode={discountCode} setDiscountCode={setDiscountCode} />;
     case 8:
-      return <PersonalDetails details={details} setDetails={setDetails} blockedDates={blockedDates} partiallyBlockedSlots={partiallyBlockedSlots} />;
+      // Schedule step — date + time merged into one screen
+      return <PersonalDetails details={details} setDetails={setDetails} blockedDates={blockedDates} partiallyBlockedSlots={partiallyBlockedSlots} scheduleOnly />;
     case 9:
       return (
         <div>

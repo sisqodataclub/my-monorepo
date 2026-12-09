@@ -88,7 +88,10 @@ const PersonalDetails = ({
   details, 
   setDetails, 
   blockedDates = [], 
-  partiallyBlockedSlots = {} // ✅ 1. Added this prop to accept specific blocked slots
+  partiallyBlockedSlots = {}, // ✅ 1. Added this prop to accept specific blocked slots
+  hideSchedule = false,
+  hidePayment = false,
+  scheduleOnly = false,
 }) => {
   const handleChange = (e) => {
     let { name, value } = e.target;
@@ -103,6 +106,7 @@ const PersonalDetails = ({
     <GlassLayout title="Personal & Booking Details">
 
       {/* 1. Date & Time Section */}
+      {!hideSchedule && (
       <div className="mb-8 space-y-4 border-b border-slate-200/50 pb-8">
         <h3 className="text-lg font-semibold text-green-600 mb-4">1. When do you need us?</h3>
         <BookingDatePicker
@@ -123,8 +127,10 @@ const PersonalDetails = ({
           }
         />
       </div>
+      )}
 
       {/* 2. Contact Section (Grid Layout) */}
+      {!scheduleOnly && (
       <div className="mb-8 border-b border-slate-200/50 pb-8">
         <h3 className="text-lg font-semibold text-green-600 mb-4">2. Your Details</h3>
 
@@ -163,7 +169,10 @@ const PersonalDetails = ({
         </div>
       </div>
 
+      )}
+
       {/* 3. Payment Section */}
+      {!hidePayment && !scheduleOnly && (
       <div>
         <h3 className="text-lg font-semibold text-green-600 mb-4">3. Payment</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
@@ -181,6 +190,7 @@ const PersonalDetails = ({
           />
         </div>
       </div>
+      )}
 
     </GlassLayout>
   );
