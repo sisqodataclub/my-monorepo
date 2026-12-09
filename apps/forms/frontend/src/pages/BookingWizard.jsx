@@ -97,6 +97,20 @@ export default function BookingWizard() {
   const [details, setDetails] = useState(INITIAL_DETAILS);
   const [canProceed, setCanProceed] = useState(false);
 
+  // Sensible defaults: date = tomorrow, time = most-popular slot
+  useEffect(() => {
+    if (details.booking_date && details.timeslot) return;
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    const iso = d.toISOString().slice(0, 10);
+    setDetails((prev) => ({
+      ...prev,
+      booking_date: prev.booking_date || iso,
+      timeslot: prev.timeslot || "10:00 - 12:00",
+    }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Fetch all services once
   useEffect(() => {
     const fetchAll = async () => {
@@ -147,6 +161,7 @@ export default function BookingWizard() {
   }, [allAreas]);
 
   // Step flow
+  // Fewer steps: 6=Your details (address+contact), 7=Review, 8=Schedule (date+time), 9=Confirm
   const normalFlow = useMemo(() => [1, 2, 3, 4, 5, 6, 7, 8, 9], []);
   const carpetFlow = useMemo(() => [1, 4, 5, 6, 7, 8, 9], []);
   const stepsOrder = useMemo(() =>
