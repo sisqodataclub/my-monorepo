@@ -115,7 +115,7 @@ const QuantitySelection = ({ selectedAreas, setSelectedAreas, quantities, setQua
         {renderGroups.map((group) => (
           <div
             key={group.title}
-            className={group.isGroup ? "bg-gray-800/40 p-4 rounded-2xl border border-gray-700/50" : ""}
+            className={group.isGroup ? "bg-white/40 p-4 rounded-2xl border border-slate-200/50" : ""}
           >
             {group.isGroup && (
               <h3 className="text-white font-bold text-lg mb-3 px-1">{group.title} Variations</h3>
@@ -128,20 +128,20 @@ const QuantitySelection = ({ selectedAreas, setSelectedAreas, quantities, setQua
                 return (
                   <div
                     key={item.id}
-                    className="flex justify-between items-center bg-gray-800/80 border border-gray-600 p-4 rounded-xl"
+                    className="flex justify-between items-center bg-white/80 border border-gray-600 p-4 rounded-xl"
                   >
                     <span className="text-white font-medium text-md sm:text-lg">{displayName}</span>
                     <div className="flex items-center gap-3">
                       <button
                         onClick={() => decrement(item.id)}
-                        className="w-9 h-9 flex items-center justify-center bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-bold text-xl"
+                        className="w-9 h-9 flex items-center justify-center bg-slate-100 hover:bg-gray-600 rounded-lg text-white font-bold text-xl"
                       >
                         –
                       </button>
                       <span className="text-white font-bold text-xl min-w-[24px] text-center">{count}</span>
                       <button
                         onClick={() => increment(item.id)}
-                        className="w-9 h-9 flex items-center justify-center bg-blue-600 hover:bg-blue-500 rounded-lg text-white font-bold text-xl shadow-lg shadow-blue-500/30"
+                        className="w-9 h-9 flex items-center justify-center bg-green-600 hover:bg-green-600 rounded-lg text-white font-bold text-xl shadow-lg shadow-blue-500/30"
                       >
                         +
                       </button>

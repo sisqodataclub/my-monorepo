@@ -24,7 +24,7 @@ const InputField = ({
 
   // Unified styling for inputs, selects, and textareas
   const baseInputStyles =
-    "bg-gray-800/60 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all w-full placeholder-gray-500";
+    "bg-white text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none transition-all w-full placeholder-gray-500";
 
   return (
     <div className={`flex flex-col mb-4 ${className}`}>
@@ -103,8 +103,8 @@ const PersonalDetails = ({
     <GlassLayout title="Personal & Booking Details">
 
       {/* 1. Date & Time Section */}
-      <div className="mb-8 space-y-4 border-b border-gray-700/50 pb-8">
-        <h3 className="text-lg font-semibold text-blue-400 mb-4">1. When do you need us?</h3>
+      <div className="mb-8 space-y-4 border-b border-slate-200/50 pb-8">
+        <h3 className="text-lg font-semibold text-green-600 mb-4">1. When do you need us?</h3>
         <BookingDatePicker
           required
           value={details.booking_date || ""}
@@ -125,8 +125,8 @@ const PersonalDetails = ({
       </div>
 
       {/* 2. Contact Section (Grid Layout) */}
-      <div className="mb-8 border-b border-gray-700/50 pb-8">
-        <h3 className="text-lg font-semibold text-blue-400 mb-4">2. Your Details</h3>
+      <div className="mb-8 border-b border-slate-200/50 pb-8">
+        <h3 className="text-lg font-semibold text-green-600 mb-4">2. Your Details</h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
           <InputField
@@ -165,7 +165,7 @@ const PersonalDetails = ({
 
       {/* 3. Payment Section */}
       <div>
-        <h3 className="text-lg font-semibold text-blue-400 mb-4">3. Payment</h3>
+        <h3 className="text-lg font-semibold text-green-600 mb-4">3. Payment</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
           <InputField
             label="Payment Method"

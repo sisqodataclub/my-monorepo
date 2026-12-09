@@ -16,8 +16,8 @@ const ServiceSelector = ({ value, setValue, cleaningServices }) => {
               key={service.id}
               className={`relative cursor-pointer select-none p-4 sm:p-5 rounded-2xl flex items-start gap-3 transition-all duration-300 ${
                 active
-                  ? "bg-blue-600 text-white shadow-lg"
-                  : "bg-gray-800/60 text-gray-200 hover:bg-gray-700"
+                  ? "bg-green-600 text-white shadow-lg"
+                  : "bg-white text-slate-800 hover:bg-slate-100"
               }`}
             >
               <div className="flex flex-col flex-1 justify-center">
@@ -27,11 +27,8 @@ const ServiceSelector = ({ value, setValue, cleaningServices }) => {
                 type="radio"
                 checked={active}
                 onChange={() => setValue(service.name)}
-                className="mt-1 w-5 h-5 accent-blue-400 relative z-10"
+                className="mt-1 w-5 h-5 accent-green-600 relative z-10"
               />
-              {active && (
-                <div className="absolute inset-0 rounded-2xl bg-blue-400/20 blur-xl animate-pulse pointer-events-none" />
-              )}
             </label>
           );
         })}

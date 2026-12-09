@@ -45,7 +45,7 @@ const GradientShapes = ({ mousePos }) => {
       <motion.div
         style={{ x: offsetX, y: offsetY }}
         className="absolute -top-32 -left-32 w-96 h-96
-        bg-gradient-to-tr from-blue-600/30 to-purple-500/30
+        bg-gradient-to-tr from-green-600/30 to-purple-500/30
         rounded-full blur-3xl"
       />
       <motion.div
@@ -97,7 +97,7 @@ const GlassLayout = ({ title, subtitle, children }) => {
               </h2>
             )}
             {subtitle && (
-              <p className="mt-2 text-xs sm:text-base text-gray-300">
+              <p className="mt-2 text-xs sm:text-base text-slate-600">
                 {subtitle}
               </p>
             )}

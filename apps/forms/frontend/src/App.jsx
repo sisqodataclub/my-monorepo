@@ -70,18 +70,18 @@ function Home() {
               {/* Option 1: Domestic -> Links to /form */}
               <Link
                 to="/form"
-                className="w-full bg-[#1d1836] border-[2px] border-[#915EFF] hover:bg-[#915EFF] hover:bg-opacity-20 transition-all duration-300 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between text-left cursor-pointer shadow-[0_0_20px_rgba(145,94,255,0.15)] hover:shadow-[0_0_30px_rgba(145,94,255,0.4)]"
+                className="w-full bg-white border-[2px] border-green-600 hover:bg-green-600 hover:bg-opacity-20 transition-all duration-300 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between text-left cursor-pointer shadow-sm hover:shadow-md"
               >
                 <div>
                   <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">Domestic Cleaning</h2>
-                  <ul className="text-gray-300 text-base md:text-lg leading-relaxed list-disc list-inside marker:text-[#915EFF] space-y-2">
+                  <ul className="text-slate-600 text-base md:text-lg leading-relaxed list-disc list-inside marker:text-green-600 space-y-2">
                     <li>Home/House Cleaning services</li>
                     <li>Carpet Cleaning</li>
                     <li>Appliances Cleaning</li>
                   </ul>
                 </div>
                 <div className="mt-6 md:mt-0 flex-shrink-0">
-                  <span className="inline-block bg-[#915EFF] text-white font-bold py-3 px-8 rounded-xl shadow-lg">
+                  <span className="inline-block bg-green-600 text-white font-bold py-3 px-8 rounded-xl shadow-lg">
                     Book Now
                   </span>
                 </div>
@@ -90,11 +90,11 @@ function Home() {
               {/* Option 2: Commercial -> Shows Contact */}
               <div
                 onClick={() => setShowContact(true)}
-                className="w-full bg-[#1d1836] border-[2px] border-[#00C6FF] hover:bg-[#00C6FF] hover:bg-opacity-20 transition-all duration-300 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between text-left cursor-pointer shadow-[0_0_20px_rgba(0,198,255,0.15)] hover:shadow-[0_0_30px_rgba(0,198,255,0.4)]"
+                className="w-full bg-white border-[2px] border-[#00C6FF] hover:bg-[#00C6FF] hover:bg-opacity-20 transition-all duration-300 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between text-left cursor-pointer shadow-[0_0_20px_rgba(0,198,255,0.15)] hover:shadow-[0_0_30px_rgba(0,198,255,0.4)]"
               >
                 <div>
                   <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">Commercial Cleaning</h2>
-                  <ul className="text-gray-300 text-base md:text-lg leading-relaxed list-disc list-inside marker:text-[#00C6FF] space-y-2">
+                  <ul className="text-slate-600 text-base md:text-lg leading-relaxed list-disc list-inside marker:text-[#00C6FF] space-y-2">
                     <li>Commercial & Offices</li>
                     <li>Bars & Restaurants</li>
                     <li>Retail Spaces</li>
@@ -110,11 +110,11 @@ function Home() {
               {/* Option 3: Additional Services -> Shows Contact */}
               <div
                 onClick={() => setShowContact(true)}
-                className="w-full bg-[#1d1836] border-[2px] border-[#10B981] hover:bg-[#10B981] hover:bg-opacity-20 transition-all duration-300 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between text-left cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.15)] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)]"
+                className="w-full bg-white border-[2px] border-[#10B981] hover:bg-[#10B981] hover:bg-opacity-20 transition-all duration-300 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between text-left cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.15)] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)]"
               >
                 <div>
                   <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">Additional Services</h2>
-                  <ul className="text-gray-300 text-base md:text-lg leading-relaxed list-disc list-inside marker:text-[#10B981] space-y-2">
+                  <ul className="text-slate-600 text-base md:text-lg leading-relaxed list-disc list-inside marker:text-[#10B981] space-y-2">
                     <li>Man and Van</li>
                     <li>Rubbish Removal</li>
                     <li>Other inquiries</li>
@@ -133,7 +133,7 @@ function Home() {
           <div className="w-full max-w-6xl px-4 flex flex-col items-center">
             <button
               onClick={() => setShowContact(false)}
-              className="self-start mb-6 text-gray-300 hover:text-white flex items-center gap-2 transition-colors text-lg font-bold bg-white/5 px-6 py-2 rounded-full border border-white/10 shadow-lg hover:bg-white/10 z-10"
+              className="self-start mb-6 text-slate-600 hover:text-white flex items-center gap-2 transition-colors text-lg font-bold bg-white/5 px-6 py-2 rounded-full border border-white/10 shadow-lg hover:bg-white/10 z-10"
             >
               ← Back to Services
             </button>
