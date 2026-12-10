@@ -352,7 +352,11 @@ export default function QuoteCheckout() {
                 {submitting ? "Confirming…" : "Confirm Booking"}
               </button>
               <p className="mt-3 text-center text-xs text-slate-600">
-                By confirming, you agree to our terms of service. Need help? Call 07459 416262.
+                By confirming, you agree to our terms of service. Need help? Call{' '}
+                <a href="tel:07459416262" className="font-semibold text-slate-800 underline">07459 416262</a>{' '}
+                or email{' '}
+                <a href="mailto:clean@ddeepcleaningservices.com" className="font-semibold text-slate-800 underline">clean@ddeepcleaningservices.com</a>{' '}
+                — D Deep Cleaning Services.
               </p>
             </div>
           </form>
