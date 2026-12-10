@@ -603,6 +603,37 @@ export default function BookingWizard() {
         </main>
       </div>
 
+
+      {/* Customer support / contact strip */}
+      <div className="flex-shrink-0 px-3 sm:px-4 lg:px-6 py-3 bg-white border-t border-slate-200">
+        <div className="max-w-3xl mx-auto w-full">
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center items-stretch">
+            <a
+              href="mailto:clean@ddeepcleaningservices.com"
+              aria-label="Email us at clean@ddeepcleaningservices.com"
+              className="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-2.5 px-4 rounded-lg border border-slate-300 min-h-[44px] text-sm transition-colors"
+            >
+              <span aria-hidden="true">✉️</span> Email us
+            </a>
+            <a
+              href="https://wa.me/447459416262"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with us on WhatsApp at 07459 416262"
+              className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold py-2.5 px-4 rounded-lg min-h-[44px] text-sm transition-colors"
+            >
+              <span aria-hidden="true">💬</span> WhatsApp
+            </a>
+            <a
+              href="tel:+447459416262"
+              aria-label="Call us at 07459 416262"
+              className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 px-4 rounded-lg min-h-[44px] text-sm transition-colors"
+            >
+              <span aria-hidden="true">📞</span> Call us
+            </a>
+          </div>
+        </div>
+      </div>
       {/* Tighter Footer Padding */}
       <footer className="flex-shrink-0 p-3 lg:px-6 bg-white/95 backdrop-blur-md border-t border-slate-200 z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
         <div className="max-w-3xl mx-auto w-full">
