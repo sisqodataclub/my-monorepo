@@ -66,7 +66,7 @@ function Home() {
               What type of service do you need?
             </h1>
 
-            <div className="flex flex-col gap-6 max-w-4xl px-6 w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl px-4 sm:px-6 w-full">
               {/* Option 1: Domestic -> Links to /form */}
               <Link
                 to="/form"
@@ -101,7 +101,7 @@ function Home() {
                   </ul>
                 </div>
                 <div className="mt-6 md:mt-0 flex-shrink-0">
-                  <span className="inline-block bg-[#00C6FF] text-white font-bold py-3 px-8 rounded-xl shadow-lg">
+                  <span className="inline-flex items-center justify-center bg-[#00C6FF] text-white font-bold py-3 px-8 rounded-xl shadow-lg min-h-[44px] w-full sm:w-auto">
                     Get a Quote
                   </span>
                 </div>
@@ -121,7 +121,7 @@ function Home() {
                   </ul>
                 </div>
                 <div className="mt-6 md:mt-0 flex-shrink-0">
-                  <span className="inline-block bg-[#10B981] text-white font-bold py-3 px-8 rounded-xl shadow-lg">
+                  <span className="inline-flex items-center justify-center bg-[#10B981] text-white font-bold py-3 px-8 rounded-xl shadow-lg min-h-[44px] w-full sm:w-auto">
                     Get a Quote
                   </span>
                 </div>
