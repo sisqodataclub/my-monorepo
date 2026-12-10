@@ -84,6 +84,16 @@ function Home() {
                 }
               },
               {
+                "@type": "FAQPage",
+                "mainEntity": [
+                  { "@type": "Question", "name": "How much does a cleaning service cost in Manchester?", "acceptedAnswer": { "@type": "Answer", "text": "Fixed prices start from £100 for a 1-bedroom clean, £140 for 2 bedrooms, £180 for 3 bedrooms and £230 for 4+ bedrooms. The price is confirmed instantly when you complete the online quote wizard." } },
+                  { "@type": "Question", "name": "How quickly can I get an instant cleaning quote?", "acceptedAnswer": { "@type": "Answer", "text": "In about 60 seconds. Choose your property size and service type in the online wizard and your fixed price is shown immediately — no waiting for a callback." } },
+                  { "@type": "Question", "name": "Are your cleaners DBS-checked?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every cleaner is DBS-checked, fully insured and briefed on our quality checklist before arriving at your property." } },
+                  { "@type": "Question", "name": "Which areas of Manchester do you cover?", "acceptedAnswer": { "@type": "Answer", "text": "We cover Manchester city centre, Salford, Stockport, Didsbury, Chorlton, Sale, Altrincham, Oldham, Rochdale, Bolton and surrounding Greater Manchester areas." } },
+                  { "@type": "Question", "name": "Do you offer end of tenancy cleaning?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our end of tenancy deep clean is designed to meet letting-agent check-out standards, covering kitchens, bathrooms, appliances, skirting boards and inside cupboards." } }
+                ]
+              },
+              {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                   { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://api.ddeepcleaningservices.com/" },
@@ -192,6 +202,92 @@ function Home() {
                 <li><a className="hover:text-green-400 underline" href="https://www.ddeepcleaningservices.com/services/office-cleaning/manchester">Office cleaning Manchester</a></li>
               </ul>
             </nav>
+
+            {/* SEO CONTENT: services, coverage, pricing, FAQ */}
+            <section aria-labelledby="services-heading" className="mt-16 max-w-6xl px-4 sm:px-6 w-full">
+              <h2 id="services-heading" className="text-2xl md:text-3xl font-bold text-white mb-6 text-center">Cleaning services we provide in Manchester</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-300 text-sm lg:text-base leading-relaxed">
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">Regular domestic cleaning</h3>
+                  <p>Weekly, fortnightly or one-off home cleaning for houses and flats across Manchester. We dust, vacuum, mop, wipe kitchen surfaces and sanitise bathrooms — using your preferred products or ours.</p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">Deep cleaning</h3>
+                  <p>A top-to-bottom deep clean for homes that need a reset: inside appliances, skirting boards, limescale removal, behind furniture and detailed bathroom descaling. Ideal before moving in or after a renovation.</p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">End of tenancy cleaning</h3>
+                  <p>Check-out standard cleaning designed for letting agents and landlords. Kitchens, ovens, bathrooms, cupboards, windows and floors are cleaned to help you secure your deposit back.</p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">Commercial &amp; office cleaning</h3>
+                  <p>Reliable contract cleaning for offices, bars, restaurants and retail spaces in Manchester. Flexible out-of-hours scheduling so your business is spotless before staff and customers arrive.</p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">Carpet &amp; appliance cleaning</h3>
+                  <p>Hot-water extraction carpet cleaning and deep cleans for ovens, hobs, fridges and washing machines — add these to any domestic or end of tenancy booking.</p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">Man &amp; van and rubbish removal</h3>
+                  <p>House moves, single-item collections and full rubbish clearances across Greater Manchester, booked through the same instant quote flow.</p>
+                </div>
+              </div>
+            </section>
+
+            <section aria-labelledby="coverage-heading" className="mt-16 max-w-6xl px-4 sm:px-6 w-full">
+              <h2 id="coverage-heading" className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">Areas we cover across Manchester</h2>
+              <p className="text-slate-300 text-sm lg:text-base text-center mb-4">Our cleaners serve Manchester city centre and the surrounding Greater Manchester boroughs, including:</p>
+              <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-slate-300">
+                <li>Manchester City Centre</li><li>Salford</li><li>Stockport</li><li>Didsbury</li><li>Chorlton</li><li>Sale</li><li>Altrincham</li><li>Trafford</li><li>Oldham</li><li>Rochdale</li><li>Bolton</li><li>Bury</li><li>Wigan</li><li>Tameside</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="pricing-heading" className="mt-16 max-w-6xl px-4 sm:px-6 w-full">
+              <h2 id="pricing-heading" className="text-2xl md:text-3xl font-bold text-white mb-4 text-center">Transparent cleaning prices</h2>
+              <p className="text-slate-300 text-sm lg:text-base text-center mb-6">Fixed prices confirmed instantly — no hidden call-out fees.</p>
+              <div className="overflow-x-auto">
+                <table className="mx-auto w-full max-w-2xl text-left text-sm lg:text-base text-slate-200 border border-white/10 rounded-xl overflow-hidden">
+                  <thead className="bg-white/5 text-white">
+                    <tr><th className="px-4 py-3 font-semibold">Property size</th><th className="px-4 py-3 font-semibold">From</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-t border-white/10"><td className="px-4 py-3">1 bedroom</td><td className="px-4 py-3">£100</td></tr>
+                    <tr className="border-t border-white/10"><td className="px-4 py-3">2 bedrooms</td><td className="px-4 py-3">£140</td></tr>
+                    <tr className="border-t border-white/10"><td className="px-4 py-3">3 bedrooms</td><td className="px-4 py-3">£180</td></tr>
+                    <tr className="border-t border-white/10"><td className="px-4 py-3">4+ bedrooms</td><td className="px-4 py-3">£230</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-center mt-6">
+                <Link to="/form" className="inline-flex items-center justify-center bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg min-h-[44px] transition-colors">Get your exact price in 60 seconds</Link>
+              </p>
+            </section>
+
+            <section aria-labelledby="faq-heading" className="mt-16 mb-16 max-w-4xl px-4 sm:px-6 w-full">
+              <h2 id="faq-heading" className="text-2xl md:text-3xl font-bold text-white mb-6 text-center">Frequently asked questions</h2>
+              <div className="space-y-4 text-slate-300 text-sm lg:text-base">
+                <div>
+                  <h3 className="text-white font-semibold">How much does a cleaning service cost in Manchester?</h3>
+                  <p>Fixed prices start from £100 for a 1-bedroom clean, £140 for 2 bedrooms, £180 for 3 bedrooms and £230 for 4+ bedrooms. The price is confirmed instantly when you complete the online quote wizard.</p>
+                </div>
+                <div>
+                  <h3 className="text-white font-semibold">How quickly can I get an instant cleaning quote?</h3>
+                  <p>In about 60 seconds. Choose your property size and service type in the online wizard and your fixed price is shown immediately — no waiting for a callback.</p>
+                </div>
+                <div>
+                  <h3 className="text-white font-semibold">Are your cleaners DBS-checked?</h3>
+                  <p>Yes. Every cleaner is DBS-checked, fully insured and briefed on our quality checklist before arriving at your property.</p>
+                </div>
+                <div>
+                  <h3 className="text-white font-semibold">Which areas of Manchester do you cover?</h3>
+                  <p>We cover Manchester city centre, Salford, Stockport, Didsbury, Chorlton, Sale, Altrincham, Oldham, Rochdale, Bolton and surrounding Greater Manchester areas.</p>
+                </div>
+                <div>
+                  <h3 className="text-white font-semibold">Do you offer end of tenancy cleaning?</h3>
+                  <p>Yes. Our end of tenancy deep clean is designed to meet letting-agent check-out standards, covering kitchens, bathrooms, appliances, skirting boards and inside cupboards.</p>
+                </div>
+              </div>
+            </section>
           </>
         ) : (
           /* Contact Section - Replaces the cards entirely when shown */
