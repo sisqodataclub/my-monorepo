@@ -66,22 +66,22 @@ function Home() {
               What type of service do you need?
             </h1>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl px-4 sm:px-6 w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl px-4 sm:px-6 w-full items-stretch">
               {/* Option 1: Domestic -> Links to /form */}
               <Link
                 to="/form"
-                className="w-full bg-white border-[2px] border-green-600 hover:bg-green-600 hover:bg-opacity-20 transition-all duration-300 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between text-left cursor-pointer shadow-sm hover:shadow-md"
+                className="group w-full h-full bg-white border-[2px] border-green-600 hover:bg-green-600/10 transition-all duration-300 rounded-2xl p-6 lg:p-8 flex flex-col justify-between text-left cursor-pointer shadow-sm hover:shadow-lg"
               >
-                <div>
-                  <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">Domestic Cleaning</h2>
-                  <ul className="text-slate-600 text-base md:text-lg leading-relaxed list-disc list-inside marker:text-green-600 space-y-2">
+                <div className="w-full">
+                  <h2 className="text-xl lg:text-2xl font-bold tracking-tight leading-snug mb-4 text-white break-words">Domestic Cleaning</h2>
+                  <ul className="text-slate-600 text-sm lg:text-base leading-relaxed list-disc list-inside marker:text-green-600 space-y-2">
                     <li>Home/House Cleaning services</li>
                     <li>Carpet Cleaning</li>
                     <li>Appliances Cleaning</li>
                   </ul>
                 </div>
-                <div className="mt-6 md:mt-0 flex-shrink-0">
-                  <span className="inline-block bg-green-600 text-white font-bold py-3 px-8 rounded-xl shadow-lg">
+                <div className="mt-6 w-full">
+                  <span className="inline-flex items-center justify-center bg-green-600 text-white font-semibold text-sm lg:text-base tracking-wide py-3 px-6 rounded-xl shadow-md w-full min-h-[44px]">
                     Book Now
                   </span>
                 </div>
@@ -90,18 +90,18 @@ function Home() {
               {/* Option 2: Commercial -> Shows Contact */}
               <div
                 onClick={() => setShowContact(true)}
-                className="w-full bg-white border-[2px] border-[#00C6FF] hover:bg-[#00C6FF] hover:bg-opacity-20 transition-all duration-300 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between text-left cursor-pointer shadow-[0_0_20px_rgba(0,198,255,0.15)] hover:shadow-[0_0_30px_rgba(0,198,255,0.4)]"
+                className="group w-full h-full bg-white border-[2px] border-[#00C6FF] hover:bg-[#00C6FF]/10 transition-all duration-300 rounded-2xl p-6 lg:p-8 flex flex-col justify-between text-left cursor-pointer shadow-[0_0_20px_rgba(0,198,255,0.15)] hover:shadow-[0_0_30px_rgba(0,198,255,0.4)]"
               >
-                <div>
-                  <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">Commercial Cleaning</h2>
-                  <ul className="text-slate-600 text-base md:text-lg leading-relaxed list-disc list-inside marker:text-[#00C6FF] space-y-2">
+                <div className="w-full">
+                  <h2 className="text-xl lg:text-2xl font-bold tracking-tight leading-snug mb-4 text-white break-words">Commercial Cleaning</h2>
+                  <ul className="text-slate-600 text-sm lg:text-base leading-relaxed list-disc list-inside marker:text-[#00C6FF] space-y-2">
                     <li>Commercial & Offices</li>
                     <li>Bars & Restaurants</li>
                     <li>Retail Spaces</li>
                   </ul>
                 </div>
-                <div className="mt-6 md:mt-0 flex-shrink-0">
-                  <span className="inline-flex items-center justify-center bg-[#00C6FF] text-white font-bold py-3 px-8 rounded-xl shadow-lg min-h-[44px] w-full sm:w-auto">
+                <div className="mt-6 w-full">
+                  <span className="inline-flex items-center justify-center bg-[#00C6FF] text-white font-semibold text-sm lg:text-base tracking-wide py-3 px-6 rounded-xl shadow-md w-full min-h-[44px]">
                     Get a Quote
                   </span>
                 </div>
@@ -110,18 +110,18 @@ function Home() {
               {/* Option 3: Additional Services -> Shows Contact */}
               <div
                 onClick={() => setShowContact(true)}
-                className="w-full bg-white border-[2px] border-[#10B981] hover:bg-[#10B981] hover:bg-opacity-20 transition-all duration-300 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between text-left cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.15)] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)]"
+                className="group w-full h-full bg-white border-[2px] border-[#10B981] hover:bg-[#10B981]/10 transition-all duration-300 rounded-2xl p-6 lg:p-8 flex flex-col justify-between text-left cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.15)] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)]"
               >
-                <div>
-                  <h2 className="text-2xl md:text-3xl font-bold mb-4 text-white">Additional Services</h2>
-                  <ul className="text-slate-600 text-base md:text-lg leading-relaxed list-disc list-inside marker:text-[#10B981] space-y-2">
+                <div className="w-full">
+                  <h2 className="text-xl lg:text-2xl font-bold tracking-tight leading-snug mb-4 text-white break-words">Additional Services</h2>
+                  <ul className="text-slate-600 text-sm lg:text-base leading-relaxed list-disc list-inside marker:text-[#10B981] space-y-2">
                     <li>Man and Van</li>
                     <li>Rubbish Removal</li>
                     <li>Other inquiries</li>
                   </ul>
                 </div>
-                <div className="mt-6 md:mt-0 flex-shrink-0">
-                  <span className="inline-flex items-center justify-center bg-[#10B981] text-white font-bold py-3 px-8 rounded-xl shadow-lg min-h-[44px] w-full sm:w-auto">
+                <div className="mt-6 w-full">
+                  <span className="inline-flex items-center justify-center bg-[#10B981] text-white font-semibold text-sm lg:text-base tracking-wide py-3 px-6 rounded-xl shadow-md w-full min-h-[44px]">
                     Get a Quote
                   </span>
                 </div>
