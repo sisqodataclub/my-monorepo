@@ -174,12 +174,14 @@ export default function BookingWizard() {
     });
 
   const goNext = useCallback(() => {
+    directionRef.current = "next";
     const idx = stepsOrder.indexOf(step);
     if (stepsOrder[idx + 1]) setStep(stepsOrder[idx + 1]);
     setError(null);
   }, [step, stepsOrder]);
 
   const goPrev = useCallback(() => {
+    directionRef.current = "back";
     const idx = stepsOrder.indexOf(step);
     if (stepsOrder[idx - 1]) setStep(stepsOrder[idx - 1]);
     setError(null);
@@ -217,6 +219,9 @@ export default function BookingWizard() {
     8: "date-time",
     9: "payment",
   };
+  // Track direction of the most recent transition so the wizard-step event can report it.
+  const directionRef = useRef("next");
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     const stepIndex = stepsOrder.indexOf(step);
@@ -224,8 +229,42 @@ export default function BookingWizard() {
     window.umami?.track("wizard-step", {
       step: stepIndex >= 0 ? stepIndex + 1 : step,
       stepName,
+      direction: directionRef.current,
     });
+    // Reset to default so the next transition defaults to 'next' unless set otherwise
+    directionRef.current = "next";
   }, [step, stepsOrder]);
+
+  // Umami funnel: fire a distinct 'wizard-complete' event when the success modal opens
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (showSuccess) {
+      window.umami?.track("wizard-complete", { step: 9, stepName: "payment" });
+    }
+  }, [showSuccess]);
+
+  // Umami funnel: fire 'wizard-abandon' if the user leaves mid-wizard (open, not complete)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handleAbandon = () => {
+      if (showSuccess) return;
+      const stepIndex = stepsOrder.indexOf(step);
+      const stepName = STEP_NAMES[step] || `step-${step}`;
+      window.umami?.track("wizard-abandon", {
+        step: stepIndex >= 0 ? stepIndex + 1 : step,
+        stepName,
+      });
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") handleAbandon();
+    };
+    window.addEventListener("beforeunload", handleAbandon);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("beforeunload", handleAbandon);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [step, stepsOrder, showSuccess]);
 
   // Reset when service changes
   useEffect(() => {
