@@ -204,6 +204,29 @@ export default function BookingWizard() {
     }
   }, [step]);
 
+  // Umami funnel: fire a custom event each time the user enters a wizard step
+  // Step names are stable, human-readable labels for the current wizard steps.
+  const STEP_NAMES = {
+    1: "service",
+    2: "property",
+    3: "quantity",
+    4: "appliances",
+    5: "carpets",
+    6: "details",
+    7: "review",
+    8: "date-time",
+    9: "payment",
+  };
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const stepIndex = stepsOrder.indexOf(step);
+    const stepName = STEP_NAMES[step] || `step-${step}`;
+    window.umami?.track("wizard-step", {
+      step: stepIndex >= 0 ? stepIndex + 1 : step,
+      stepName,
+    });
+  }, [step, stepsOrder]);
+
   // Reset when service changes
   useEffect(() => {
     if (service === "") return;
