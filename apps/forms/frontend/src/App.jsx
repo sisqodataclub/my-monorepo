@@ -47,14 +47,52 @@ function Home() {
 
       {/* SEO HELMET BLOCK (homepage specific) */}
       <Helmet>
-        <title>Select a Service | D Deep Cleaning Services</title>
-        <meta name="description" content="Choose your cleaning service category to get started with instant online booking." />
-        <meta property="og:title" content="Select a Service | D Deep Cleaning" />
-        <meta property="og:description" content="Instant online booking for cleaning services in Manchester and the North West." />
+        <title>Instant Cleaning Quote in Manchester | D Deep Cleaning Services</title>
+        <meta name="description" content="Get an instant cleaning quote in Manchester from D Deep Cleaning Services. Transparent fixed prices, DBS-checked cleaners, book online in 60 seconds." />
+        <meta property="og:title" content="Instant Cleaning Quote in Manchester | D Deep Cleaning Services" />
+        <meta property="og:description" content="Get an instant cleaning quote in Manchester from D Deep Cleaning Services. Transparent fixed prices, DBS-checked cleaners, book online in 60 seconds." />
         <meta property="og:image" content="https://www.ddeepcleaningservices.com/logo.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://api.ddeepcleaningservices.com/" />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href="https://www.ddeepcleaningservices.com/" />
+        <link rel="canonical" href="https://api.ddeepcleaningservices.com/" />
         <meta name="robots" content="index, follow" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "LocalBusiness",
+                "@id": "https://api.ddeepcleaningservices.com/#business",
+                "name": "D Deep Cleaning Services",
+                "url": "https://api.ddeepcleaningservices.com/",
+                "telephone": "+447459416262",
+                "email": "clean@ddeepcleaningservices.com",
+                "priceRange": "££",
+                "areaServed": { "@type": "City", "name": "Manchester" },
+                "address": { "@type": "PostalAddress", "addressLocality": "Manchester", "addressCountry": "GB" },
+                "sameAs": ["https://maps.app.goo.gl/dmvQbxfjnpCDM6a9A"],
+                "hasOfferCatalog": {
+                  "@type": "OfferCatalog",
+                  "name": "Cleaning Services",
+                  "itemListElement": [
+                    { "@type": "Offer", "name": "1-bedroom cleaning", "price": "100", "priceCurrency": "GBP" },
+                    { "@type": "Offer", "name": "2-bedroom cleaning", "price": "140", "priceCurrency": "GBP" },
+                    { "@type": "Offer", "name": "3-bedroom cleaning", "price": "180", "priceCurrency": "GBP" },
+                    { "@type": "Offer", "name": "4-bedroom+ cleaning", "price": "230", "priceCurrency": "GBP" }
+                  ]
+                }
+              },
+              {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://api.ddeepcleaningservices.com/" },
+                  { "@type": "ListItem", "position": 2, "name": "Instant Cleaning Quote Manchester", "item": "https://api.ddeepcleaningservices.com/form" }
+                ]
+              }
+            ]
+          })}
+        </script>
       </Helmet>
 
       {/* Top Section: Selection Menu */}
@@ -62,9 +100,22 @@ function Home() {
 
         {!showContact ? (
           <>
-            <h1 className="text-4xl md:text-5xl font-extrabold mb-12 text-center px-4">
+            <h1 className="text-4xl md:text-5xl font-extrabold mb-6 text-center px-4">
               What type of service do you need?
             </h1>
+
+            <div className="flex flex-col items-center mb-10 px-4">
+              <Link
+                to="/form"
+                className="inline-flex items-center justify-center bg-green-600 hover:bg-green-700 text-white font-semibold text-base lg:text-lg tracking-wide py-3 px-8 rounded-xl shadow-lg min-h-[44px] transition-colors"
+                aria-label="Get an instant cleaning quote in Manchester"
+              >
+                Get an instant cleaning quote
+              </Link>
+              <p className="text-slate-300 text-sm mt-3 text-center">
+                Fixed prices from £100 · DBS-checked cleaners · Manchester &amp; the North West
+              </p>
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl px-4 sm:px-6 w-full items-stretch">
               {/* Option 1: Domestic -> Links to /form */}
@@ -127,6 +178,20 @@ function Home() {
                 </div>
               </div>
             </div>
+
+            {/* Internal links to Manchester service pages + quote wizard */}
+            <nav aria-label="Manchester cleaning services" className="mt-12 max-w-6xl px-4 sm:px-6 w-full">
+              <h2 className="text-lg font-semibold text-white mb-4 text-center">Popular Manchester cleaning services</h2>
+              <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-slate-300">
+                <li><Link className="hover:text-green-400 underline" to="/form">Instant cleaning quote Manchester</Link></li>
+                <li><a className="hover:text-green-400 underline" href="https://www.ddeepcleaningservices.com/services/end-of-tenancy-cleaning/manchester">End of tenancy cleaning Manchester</a></li>
+                <li><a className="hover:text-green-400 underline" href="https://www.ddeepcleaningservices.com/services/deep-cleaning/manchester">Deep cleaning Manchester</a></li>
+                <li><a className="hover:text-green-400 underline" href="https://www.ddeepcleaningservices.com/services/regular-domestic-cleaning/manchester">Regular domestic cleaning Manchester</a></li>
+                <li><a className="hover:text-green-400 underline" href="https://www.ddeepcleaningservices.com/services/carpet-cleaning/manchester">Carpet cleaning Manchester</a></li>
+                <li><a className="hover:text-green-400 underline" href="https://www.ddeepcleaningservices.com/services/oven-cleaning/manchester">Oven cleaning Manchester</a></li>
+                <li><a className="hover:text-green-400 underline" href="https://www.ddeepcleaningservices.com/services/office-cleaning/manchester">Office cleaning Manchester</a></li>
+              </ul>
+            </nav>
           </>
         ) : (
           /* Contact Section - Replaces the cards entirely when shown */
