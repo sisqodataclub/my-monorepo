@@ -97,6 +97,7 @@ export default function BookingWizard() {
   const [details, setDetails] = useState(INITIAL_DETAILS);
   const [canProceed, setCanProceed] = useState(false);
   const [showPaymentHint, setShowPaymentHint] = useState(false);
+  const [showPropertyHint, setShowPropertyHint] = useState(false);
 
   // Sensible defaults: date = tomorrow, time = most-popular slot
   useEffect(() => {
@@ -182,11 +183,17 @@ export default function BookingWizard() {
       setShowPaymentHint(true);
       return;
     }
+    // Block advancing from 'Your details' (step 6) until Property Specifics are all selected.
+    if (step === 6 && (!details.furnished_status || !details.parking || !details.biohazard)) {
+      setError("Please complete the Property Specifics section to continue");
+      setShowPropertyHint(true);
+      return;
+    }
     directionRef.current = "next";
     const idx = stepsOrder.indexOf(step);
     if (stepsOrder[idx + 1]) setStep(stepsOrder[idx + 1]);
     setError(null);
-  }, [step, stepsOrder, details.payment_method]);
+  }, [step, stepsOrder, details.payment_method, details.furnished_status, details.parking, details.biohazard]);
 
   const goPrev = useCallback(() => {
     directionRef.current = "back";
@@ -211,6 +218,11 @@ export default function BookingWizard() {
   useEffect(() => {
     if (details.payment_method) setShowPaymentHint(false);
   }, [details.payment_method]);
+
+  // Clear the property hint as soon as all three Property Specifics are selected
+  useEffect(() => {
+    if (details.furnished_status && details.parking && details.biohazard) setShowPropertyHint(false);
+  }, [details.furnished_status, details.parking, details.biohazard]);
 
   // Scroll to top on step change
   useEffect(() => {
@@ -344,6 +356,13 @@ export default function BookingWizard() {
     if (!details.payment_method) {
       setError("Please select a payment method to continue");
       setShowPaymentHint(true);
+      setLoading(false);
+      return;
+    }
+
+    if (!details.furnished_status || !details.parking || !details.biohazard) {
+      setError("Please complete the Property Specifics section to continue");
+      setShowPropertyHint(true);
       setLoading(false);
       return;
     }
@@ -632,7 +651,12 @@ export default function BookingWizard() {
               Please select a payment method to continue
             </p>
           )}
-          <WizardNavigation step={step} stepsOrder={stepsOrder} canProceed={canProceed} details={details} goNext={goNext} goPrev={goPrev} resetAll={resetAll} loading={loading} />
+          {step === 6 && (!details.furnished_status || !details.parking || !details.biohazard) && showPropertyHint && (
+            <p role="alert" className="mt-2 text-sm text-red-600 text-center">
+              Please complete the Property Specifics section (furnished status, parking, and biohazard) to continue
+            </p>
+          )}
+          <WizardNavigation step={step} stepsOrder={stepsOrder} canProceed={canProceed} details={details} goNext={goNext} goPrev={goPrev} resetAll={resetAll} loading={loading} requiredPropertyComplete={Boolean(details.furnished_status && details.parking && details.biohazard)} />
         </div>
       </footer>
       {/* Customer support / contact strip */}
