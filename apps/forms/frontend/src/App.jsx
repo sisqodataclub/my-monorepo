@@ -291,32 +291,35 @@ function Home() {
 
             {/* Customer support / contact strip */}
             <section aria-labelledby="support-heading" className="mt-12 mb-16 max-w-4xl px-4 sm:px-6 w-full">
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 text-center">
-                <h2 id="support-heading" className="text-xl md:text-2xl font-bold text-white mb-2">Need help? Talk to our team</h2>
-                <p className="text-slate-300 text-sm lg:text-base mb-6">Questions about your quote or booking? Reach us however suits you.</p>
-                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch">
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-8 text-center">
+                <h2 id="support-heading" className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-1 sm:mb-2">Customer support</h2>
+                <p className="text-slate-300 text-xs sm:text-sm lg:text-base mb-4 sm:mb-6">Need help? Contact support by email, WhatsApp or phone.</p>
+                <div className="flex flex-nowrap gap-2 sm:gap-4 justify-center items-center">
                   <a
                     href="mailto:clean@ddeepcleaningservices.com"
                     aria-label="Email us at clean@ddeepcleaningservices.com"
-                    className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-6 rounded-xl border border-white/20 min-h-[44px] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-3 sm:px-6 rounded-xl border border-white/20 min-h-[44px] min-w-[44px] transition-colors"
                   >
-                    <span aria-hidden="true">✉️</span> Email us
+                    <span aria-hidden="true" className="text-lg sm:text-base">✉️</span>
+                    <span className="hidden sm:inline">Email us</span>
                   </a>
                   <a
                     href="https://wa.me/447459416262"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Chat with us on WhatsApp at 07459 416262"
-                    className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold py-3 px-6 rounded-xl min-h-[44px] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-semibold py-3 px-3 sm:px-6 rounded-xl min-h-[44px] min-w-[44px] transition-colors"
                   >
-                    <span aria-hidden="true">💬</span> WhatsApp
+                    <span aria-hidden="true" className="text-lg sm:text-base">💬</span>
+                    <span className="hidden sm:inline">WhatsApp</span>
                   </a>
                   <a
                     href="tel:+447459416262"
                     aria-label="Call us at 07459 416262"
-                    className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-xl min-h-[44px] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-3 sm:px-6 rounded-xl min-h-[44px] min-w-[44px] transition-colors"
                   >
-                    <span aria-hidden="true">📞</span> Call us
+                    <span aria-hidden="true" className="text-lg sm:text-base">📞</span>
+                    <span className="hidden sm:inline">Call us</span>
                   </a>
                 </div>
               </div>
