@@ -419,28 +419,72 @@ export default function BookingWizard() {
     }
   };
 
-  // --- ADDED: Define the Schema for the Booking Action ---
+  // --- SEO: Service + LocalBusiness structured data for /form ---
   const bookingSchema = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Secure Booking Portal | D Deep Cleaning Services",
-    "description": "Book your professional cleaning service online. Select your service, view real-time availability, and secure your slot instantly.",
-    "potentialAction": {
-      "@type": "ReserveAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://api.ddeepcleaningservices.com/form", // Actual booking URL
-        "inLanguage": "en-GB",
-        "actionPlatform": [
-          "http://schema.org/DesktopWebPlatform",
-          "http://schema.org/MobileWebPlatform"
-        ]
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://api.ddeepcleaningservices.com/#business",
+        "name": "D Deep Cleaning Services",
+        "url": "https://api.ddeepcleaningservices.com/",
+        "telephone": "+447459416262",
+        "email": "clean@ddeepcleaningservices.com",
+        "priceRange": "££",
+        "areaServed": { "@type": "City", "name": "Manchester" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Manchester", "addressCountry": "GB" },
+        "sameAs": ["https://maps.app.goo.gl/dmvQbxfjnpCDM6a9A"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Cleaning Services",
+          "itemListElement": [
+            { "@type": "Offer", "name": "1-bedroom cleaning", "price": "100", "priceCurrency": "GBP" },
+            { "@type": "Offer", "name": "2-bedroom cleaning", "price": "140", "priceCurrency": "GBP" },
+            { "@type": "Offer", "name": "3-bedroom cleaning", "price": "180", "priceCurrency": "GBP" },
+            { "@type": "Offer", "name": "4-bedroom+ cleaning", "price": "230", "priceCurrency": "GBP" }
+          ]
+        }
       },
-      "result": {
-        "@type": "Reservation",
-        "name": "Cleaning Service Booking"
+      {
+        "@type": "Service",
+        "@id": "https://api.ddeepcleaningservices.com/form#service",
+        "name": "Online Cleaning Service Booking",
+        "serviceType": "Professional Cleaning Service",
+        "provider": { "@id": "https://api.ddeepcleaningservices.com/#business" },
+        "areaServed": { "@type": "City", "name": "Manchester" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://api.ddeepcleaningservices.com/form",
+          "priceCurrency": "GBP",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": "100",
+            "priceCurrency": "GBP"
+          }
+        },
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://api.ddeepcleaningservices.com/form",
+            "inLanguage": "en-GB",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": { "@type": "Reservation", "name": "Cleaning Service Booking" }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://api.ddeepcleaningservices.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Book a Cleaning Service", "item": "https://api.ddeepcleaningservices.com/form" }
+        ]
       }
-    }
+    ]
   };
 
   // -----------------------------------------------------
@@ -498,19 +542,19 @@ export default function BookingWizard() {
       
       {/* --- ADDED: SEO HELMET BLOCK --- */}
       <Helmet>
-        <title>Book a Cleaning Service Online | D Deep Cleaning</title>
-        <meta name="description" content="Schedule your professional cleaning service in Manchester and the North West. Fast, secure, and instant online booking for deep cleans, end of tenancy, and more." />
-        <meta property="og:title" content="Secure Online Booking | D Deep Cleaning" />
-        <meta property="og:description" content="Book your cleaning service instantly with real-time availability and pricing." />
-        <meta property="og:image" content="https://www.ddeepcleaningservices.com/logo.png" />
-        <meta name="twitter:card" content="summary_large_image" />
+        <title>Book a Cleaning Service Online | D Deep Cleaning Services Manchester</title>
+        <meta name="description" content="Book a professional cleaning service online in Manchester. Choose deep clean, end of tenancy, carpet or appliance cleaning, see live prices and secure your slot instantly with D Deep Cleaning Services." />
+        <meta name="keywords" content="book cleaning service Manchester, online cleaning booking, end of tenancy cleaning Manchester, deep clean Manchester, carpet cleaning Manchester" />
+        <meta property="og:title" content="Book a Cleaning Service Online | D Deep Cleaning Services Manchester" />
+        <meta property="og:description" content="Book your professional cleaning service in Manchester instantly with real-time availability and transparent pricing." />
+        <meta property="og:image" content="https://api.ddeepcleaningservices.com/logo.png" />
+        <meta property="og:url" content="https://api.ddeepcleaningservices.com/form" />
         <meta property="og:type" content="website" />
-        
-        {/* Option 2: Cross-domain canonical pointing to your main site */}
-        <link rel="canonical" href="https://www.ddeepcleaningservices.com/" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Book a Cleaning Service Online | D Deep Cleaning Services Manchester" />
+        <meta name="twitter:description" content="Instant online booking for professional cleaning in Manchester." />
+        <link rel="canonical" href="https://api.ddeepcleaningservices.com/form" />
         <meta name="robots" content="index, follow" />
-        
-        {/* Inject the Schema */}
         <script type="application/ld+json">
           {JSON.stringify(bookingSchema)}
         </script>
@@ -522,7 +566,7 @@ export default function BookingWizard() {
         <header className="pt-4 pb-3 px-4 sm:px-6 lg:px-8 bg-white/90 backdrop-blur-md border-b border-slate-200">
           <div className="max-w-3xl mx-auto w-full">
             <h1 className="text-lg sm:text-xl font-extrabold text-green-700 text-center tracking-wide">
-              DDEEP CLEANING SERVICES
+              Book a Cleaning Service Online in Manchester
             </h1>
             <p className="text-slate-600 text-center text-[11px] sm:text-xs mt-1 mb-3">Step-by-step booking with instant pricing</p>
             <StepIndicator step={step} stepsOrder={stepsOrder} />
