@@ -175,8 +175,9 @@ export default function BookingWizard() {
     });
 
   const goNext = useCallback(() => {
-    // Block advancing from the payment step until a payment method is selected
-    if (step === 9 && !details.payment_method) {
+    // Block advancing from the schedule/payment step (8) until a payment method is selected.
+    // Payment method is chosen on step 8 (PersonalDetails), NOT step 9 (Final Confirmation).
+    if ((step === 8 || step === 9) && !details.payment_method) {
       setError("Please select a payment method to continue");
       setShowPaymentHint(true);
       return;
@@ -339,6 +340,13 @@ export default function BookingWizard() {
   const handleSubmit = async () => {
     setLoading(true);
     setError(null);
+
+    if (!details.payment_method) {
+      setError("Please select a payment method to continue");
+      setShowPaymentHint(true);
+      setLoading(false);
+      return;
+    }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(details.email)) {
@@ -619,7 +627,7 @@ export default function BookingWizard() {
       {/* Tighter Footer Padding */}
       <footer className="flex-shrink-0 p-3 lg:px-6 bg-white/95 backdrop-blur-md border-t border-slate-200 z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
         <div className="max-w-3xl mx-auto w-full">
-          {step === 9 && !details.payment_method && showPaymentHint && (
+          {(step === 8 || step === 9) && !details.payment_method && showPaymentHint && (
             <p role="alert" className="mt-2 text-sm text-red-600 text-center">
               Please select a payment method to continue
             </p>
