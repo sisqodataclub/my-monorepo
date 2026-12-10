@@ -96,6 +96,7 @@ export default function BookingWizard() {
 
   const [details, setDetails] = useState(INITIAL_DETAILS);
   const [canProceed, setCanProceed] = useState(false);
+  const [showPaymentHint, setShowPaymentHint] = useState(false);
 
   // Sensible defaults: date = tomorrow, time = most-popular slot
   useEffect(() => {
@@ -174,11 +175,17 @@ export default function BookingWizard() {
     });
 
   const goNext = useCallback(() => {
+    // Block advancing from the payment step until a payment method is selected
+    if (step === 9 && !details.payment_method) {
+      setError("Please select a payment method to continue");
+      setShowPaymentHint(true);
+      return;
+    }
     directionRef.current = "next";
     const idx = stepsOrder.indexOf(step);
     if (stepsOrder[idx + 1]) setStep(stepsOrder[idx + 1]);
     setError(null);
-  }, [step, stepsOrder]);
+  }, [step, stepsOrder, details.payment_method]);
 
   const goPrev = useCallback(() => {
     directionRef.current = "back";
@@ -198,6 +205,11 @@ export default function BookingWizard() {
     setDetails(INITIAL_DETAILS);
     setError(null);
   }, []);
+
+  // Clear the payment hint as soon as a payment method is selected
+  useEffect(() => {
+    if (details.payment_method) setShowPaymentHint(false);
+  }, [details.payment_method]);
 
   // Scroll to top on step change
   useEffect(() => {
@@ -607,6 +619,11 @@ export default function BookingWizard() {
       {/* Tighter Footer Padding */}
       <footer className="flex-shrink-0 p-3 lg:px-6 bg-white/95 backdrop-blur-md border-t border-slate-200 z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
         <div className="max-w-3xl mx-auto w-full">
+          {step === 9 && !details.payment_method && showPaymentHint && (
+            <p role="alert" className="mt-2 text-sm text-red-600 text-center">
+              Please select a payment method to continue
+            </p>
+          )}
           <WizardNavigation step={step} stepsOrder={stepsOrder} canProceed={canProceed} details={details} goNext={goNext} goPrev={goPrev} resetAll={resetAll} loading={loading} />
         </div>
       </footer>
