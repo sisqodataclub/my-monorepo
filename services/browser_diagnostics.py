@@ -46,6 +46,84 @@ def _load_cookies(cookies_path):
     return []
 
 
+
+
+def _save_cookies(cookies_path, cookies):
+    """Atomically write a refreshed cookie jar back to cookies_path.
+
+    Writes the same list-of-dicts format the loader accepts, including
+    expirationDate (seconds since epoch) and sameSite. Uses a temp file in the
+    same directory followed by os.replace so a crash cannot corrupt the jar.
+    """
+    import tempfile
+    out = []
+    for c in cookies:
+        if not c.get("name") or not c.get("domain"):
+            continue
+        entry = {
+            "name": c.get("name"),
+            "value": c.get("value", ""),
+            "domain": c.get("domain"),
+            "path": c.get("path", "/"),
+            "secure": bool(c.get("secure", False)),
+            "httpOnly": bool(c.get("httpOnly", False)),
+        }
+        exp = c.get("expirationDate", c.get("expires"))
+        if exp is not None:
+            try:
+                entry["expirationDate"] = float(exp)
+            except (TypeError, ValueError):
+                pass
+        ss = c.get("sameSite")
+        if isinstance(ss, str) and ss:
+            entry["sameSite"] = ss
+        out.append(entry)
+    directory = os.path.dirname(os.path.abspath(cookies_path)) or "."
+    fd, tmp_path = tempfile.mkstemp(prefix=".cookies_", suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(out, fh, indent=2)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_path, cookies_path)
+    except Exception:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
+    return len(out)
+
+
+def _check_cookie_expiry(cookies, window_seconds=60):
+    """Return (expired_cookies, session_expired) for the loaded cookie jar.
+
+    A cookie is considered expired if its expirationDate is already in the past
+    or will pass within window_seconds. Session cookies with no expirationDate
+    are not flagged.
+    """
+    now = datetime.now(timezone.utc).timestamp()
+    cutoff = now + float(window_seconds)
+    expired = []
+    for c in cookies:
+        exp = c.get("expirationDate", c.get("expires"))
+        if exp is None:
+            continue
+        try:
+            exp_f = float(exp)
+        except (TypeError, ValueError):
+            continue
+        if exp_f <= cutoff:
+            expired.append({
+                "name": c.get("name"),
+                "domain": c.get("domain"),
+                "expirationDate": exp_f,
+                "expired": exp_f <= now,
+                "expires_within_seconds": max(0.0, exp_f - now),
+            })
+    return expired, bool(expired)
+
+
 def _normalise_cookie(c):
     """Convert a browser-export cookie dict into a Playwright-compatible cookie."""
     cookie = {
@@ -94,6 +172,7 @@ def diagnose_session(url, cookies_path, screenshot_dir=None, headless=True, dism
     from playwright.sync_api import sync_playwright
 
     cookies = _load_cookies(cookies_path)
+    expired_cookies, session_expired = _check_cookie_expiry(cookies)
     pw_cookies = [_normalise_cookie(c) for c in cookies if c.get("name") and c.get("domain")]
 
     if screenshot_dir is None:
@@ -172,7 +251,23 @@ def diagnose_session(url, cookies_path, screenshot_dir=None, headless=True, dism
         except Exception:
             screenshot_path = None
 
+        refreshed_cookies = None
+        try:
+            refreshed_cookies = context.cookies()
+        except Exception:
+            refreshed_cookies = None
+
         browser.close()
+
+    cookies_saved = False
+    if refreshed_cookies is not None and not any(
+        isinstance(e, dict) and e.get("type") == "navigation_error" for e in console_errors
+    ):
+        try:
+            _save_cookies(cookies_path, refreshed_cookies)
+            cookies_saved = True
+        except Exception as exc:  # noqa: BLE001
+            console_errors.append({"type": "cookie_save_error", "text": str(exc)})
 
     greeting = _find_greeting(inner_text or "")
     greeting_found = greeting is not None
@@ -200,6 +295,9 @@ def diagnose_session(url, cookies_path, screenshot_dir=None, headless=True, dism
         "greeting_found": greeting_found,
         "greeting_text": greeting,
         "cookies_loaded": len(pw_cookies),
+        "expired_cookies": expired_cookies,
+        "session_expired": session_expired,
+        "cookies_saved": cookies_saved,
         "rendered_text_length": len(inner_text or ""),
         "rendered_text_excerpt": (inner_text or "")[:1500],
         "network_requests": network_requests,
@@ -299,6 +397,7 @@ def interact_session(url, cookies_path, actions, challenge_tolerant=False, headl
     from playwright.sync_api import sync_playwright
 
     cookies = _load_cookies(cookies_path)
+    expired_cookies, session_expired = _check_cookie_expiry(cookies)
     pw_cookies = [_normalise_cookie(c) for c in cookies if c.get("name") and c.get("domain")]
 
     network_requests = []
@@ -410,7 +509,21 @@ def interact_session(url, cookies_path, actions, challenge_tolerant=False, headl
         except Exception:
             inner_text = ""
 
+        refreshed_cookies = None
+        try:
+            refreshed_cookies = context.cookies()
+        except Exception:
+            refreshed_cookies = None
+
         browser.close()
+
+    cookies_saved = False
+    if refreshed_cookies is not None and action_error is None:
+        try:
+            _save_cookies(cookies_path, refreshed_cookies)
+            cookies_saved = True
+        except Exception as exc:  # noqa: BLE001
+            console_errors.append({"type": "cookie_save_error", "text": str(exc)})
 
     greeting = _find_greeting(inner_text or "")
     greeting_found = greeting is not None
@@ -423,6 +536,9 @@ def interact_session(url, cookies_path, actions, challenge_tolerant=False, headl
         "greeting_found": greeting_found,
         "greeting_text": greeting,
         "cookies_loaded": len(pw_cookies),
+        "expired_cookies": expired_cookies,
+        "session_expired": session_expired,
+        "cookies_saved": cookies_saved,
         "rendered_text_length": len(inner_text or ""),
         "rendered_text_excerpt": (inner_text or "")[:1500],
         "network_requests": network_requests,
