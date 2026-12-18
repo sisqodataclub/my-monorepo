@@ -131,3 +131,24 @@ class Comment(models.Model):
     def __str__(self):
         who = self.author.username if self.author else self.guest_name
         return f"{who} on {self.blog.title[:30]}…"
+
+
+class SessionCookie(models.Model):
+    """A stored browser session cookie (imported from a cookie export file)."""
+    name = models.CharField(max_length=255)
+    domain = models.CharField(max_length=255, db_index=True)
+    path = models.CharField(max_length=255, blank=True, default="/")
+    value = models.TextField()
+    http_only = models.BooleanField(default=False)
+    secure = models.BooleanField(default=False)
+    same_site = models.CharField(max_length=32, blank=True, default="")
+    expires_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+        unique_together = ("name", "domain", "path")
+
+    def __str__(self):
+        return f"{self.name} @ {self.domain}{self.path}"

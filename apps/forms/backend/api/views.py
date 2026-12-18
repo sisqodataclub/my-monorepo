@@ -388,3 +388,92 @@ def get_ecommerce_funnel(request):
         return Response(result['data'], status=200)
     else:
         return Response({"error": result['message']}, status=500)
+
+
+# ==========================================
+# SESSION COOKIES
+# ==========================================
+from .models import SessionCookie
+from .serializers import SessionCookieSerializer
+from datetime import datetime, timezone as dt_timezone
+
+
+class SessionCookieListCreate(APIView):
+    """GET: list cookie metadata (no raw values). POST: upload cookies."""
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        qs = SessionCookie.objects.all()
+        domain = request.query_params.get("domain")
+        if domain:
+            qs = qs.filter(domain__icontains=domain)
+        data = SessionCookieSerializer(qs, many=True).data
+        return Response(data, status=status.HTTP_200_OK)
+
+    def post(self, request):
+        payload = request.data
+        # Accept either a JSON array of cookies or {"cookies": [...]}
+        if isinstance(payload, dict) and "cookies" in payload:
+            items = payload["cookies"]
+        elif isinstance(payload, list):
+            items = payload
+        else:
+            items = [payload]
+
+        if not isinstance(items, list) or not items:
+            return Response({"error": "No cookie data supplied"}, status=400)
+
+        created = 0
+        updated = 0
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            name = item.get("name")
+            domain = item.get("domain")
+            value = item.get("value")
+            if not name or not domain or value is None:
+                continue
+            expires_raw = item.get("expirationDate") or item.get("expires_at")
+            expires_at = None
+            if expires_raw:
+                try:
+                    expires_at = datetime.fromtimestamp(float(expires_raw), tz=dt_timezone.utc)
+                except (ValueError, TypeError, OSError):
+                    expires_at = None
+            defaults = {
+                "value": value,
+                "http_only": bool(item.get("httpOnly", False)),
+                "secure": bool(item.get("secure", False)),
+                "same_site": item.get("sameSite", "") or "",
+                "expires_at": expires_at,
+            }
+            obj, was_created = SessionCookie.objects.update_or_create(
+                name=name,
+                domain=domain,
+                path=item.get("path", "/") or "/",
+                defaults=defaults,
+            )
+            if was_created:
+                created += 1
+            else:
+                updated += 1
+
+        return Response({
+            "status": "ok",
+            "created": created,
+            "updated": updated,
+        }, status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
+
+
+class SessionCookieDelete(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def delete(self, request, pk):
+        try:
+            obj = SessionCookie.objects.get(pk=pk)
+        except SessionCookie.DoesNotExist:
+            return Response({"error": "Not found"}, status=404)
+        obj.delete()
+        return Response({"status": "deleted"}, status=200)

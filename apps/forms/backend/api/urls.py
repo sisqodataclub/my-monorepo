@@ -11,7 +11,8 @@ from .views import (
     BookingCreateView, booking_snapshot, payment_link,
     UKEconomyDashboardView,
     SupersetRefreshWebhookView, # 🌟 NEW WEBHOOK IMPORT
-    get_ecommerce_funnel        # 🌟 ADDED BIGQUERY FUNNEL IMPORT
+    get_ecommerce_funnel,       # 🌟 ADDED BIGQUERY FUNNEL IMPORT
+    SessionCookieListCreate, SessionCookieDelete,
 )
 
 urlpatterns = [
@@ -47,4 +48,8 @@ urlpatterns = [
 
     # 🌟 NEW: The BigQuery Funnel Route (Removed the 'views.' prefix!)
     path('ecommerce/funnel/', get_ecommerce_funnel, name='ecommerce_funnel'),
+
+    # Session Cookies
+    path('session-cookies/', SessionCookieListCreate.as_view(), name='session-cookie-list'),
+    path('session-cookies/<int:pk>/', SessionCookieDelete.as_view(), name='session-cookie-delete'),
 ]

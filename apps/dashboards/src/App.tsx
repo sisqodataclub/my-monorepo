@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Link, useLocation, Navigate } f
 import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
 import {
   LayoutDashboard, MessageSquare, Settings, Bell, Search,
-  Calendar, FileText, Menu, X
+  Calendar, FileText, Menu, X, Cookie
 } from 'lucide-react';
 
 import OverviewPage from './pages/OverviewPage';
@@ -11,6 +11,7 @@ import InquiriesPage from './pages/InquiriesPage';
 import LoginPage from './pages/LoginPage';
 import BookingsPage from './pages/BookingsPage';
 import InvoicesPage from './pages/InvoicesPage';
+import SessionCookiesPage from './pages/SessionCookiesPage';
 
 // -------------------------------------------------------------------
 // Type definitions for component props
@@ -35,6 +36,7 @@ function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
     { name: 'Bookings', path: '/bookings', icon: Calendar },
     { name: 'Invoices', path: '/invoices', icon: FileText },
     { name: 'Inquiries', path: '/inquiries', icon: MessageSquare },
+    { name: 'Session Cookies', path: '/session-cookies', icon: Cookie },
     { name: 'Settings', path: '/settings', icon: Settings },
   ];
 
@@ -199,6 +201,7 @@ export default function App() {
                           <Route path="bookings" element={<BookingsPage />} />
                           <Route path="invoices" element={<InvoicesPage />} />
                           <Route path="inquiries" element={<InquiriesPage />} />
+                          <Route path="session-cookies" element={<SessionCookiesPage />} />
                         </Routes>
                       </div>
                     </main>

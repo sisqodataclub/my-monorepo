@@ -133,3 +133,17 @@ class BookingSnapshotSerializer(serializers.ModelSerializer):
     class Meta:
         model = BookingSnapshot
         fields = "__all__"
+
+
+from .models import SessionCookie
+
+
+class SessionCookieSerializer(serializers.ModelSerializer):
+    # Never expose the raw secret value in list responses.
+    class Meta:
+        model = SessionCookie
+        fields = [
+            "id", "name", "domain", "path", "http_only", "secure",
+            "same_site", "expires_at", "created_at", "updated_at",
+        ]
+        read_only_fields = ["id", "created_at", "updated_at"]
