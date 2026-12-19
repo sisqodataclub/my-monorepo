@@ -40,7 +40,7 @@ class BrowserSession:
             self.user_data_dir = user_data_dir
             self.context = self.playwright.chromium.launch_persistent_context(
                 user_data_dir,
-                headless=False,
+                headless=True,
                 viewport={"width": 1280, "height": 900},
                 args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
             )
@@ -124,7 +124,9 @@ class BrowserSession:
                 return None, "Browser not ready"
             try:
                 png = self.page.screenshot(type="png", full_page=False)
-                return base64.b64encode(png).decode("ascii"), None
+                if not png:
+                    return None, "Empty screenshot"
+                return "data:image/png;base64," + base64.b64encode(png).decode("ascii"), None
             except Exception as exc:
                 return None, str(exc)
 
